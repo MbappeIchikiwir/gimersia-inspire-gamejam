@@ -26,8 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://fny6rg7l32om" path="res://assets/ui/in_game_ui/Health Bar.png" id="21_8arjx"]
 [ext_resource type="Script" uid="uid://7lp7m1gl5dc1" path="res://scripts/health_bar.gd" id="22_c6jss"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
+[ext_resource type="Script" uid="uid://xo8e7d3162va" path="res://scripts/ui/game_hud.gd" id="23_game_hud"]
 [ext_resource type="FontFile" uid="uid://bv4u6svhcaceq" path="res://assets/fonts/Irish_Grover/IrishGrover-Regular.ttf" id="27_mhpmt"]
-[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="23_game_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -63,9 +63,6 @@ shadow_enabled = true
 
 [node name="Map" parent="." unique_id=1395991664 instance=ExtResource("1_lqthg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08649731, -0.025561213, -0.027105331)
-
-[node name="Player" parent="." unique_id=393122508 instance=ExtResource("2_yntwj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1048099037]
 
@@ -191,49 +188,9 @@ transition_duration = 3.0
 [node name="DayCycleManager" type="Node" parent="." unique_id=1091593011 node_paths=PackedStringArray("phase_timer", "enemy_spawner")]
 script = ExtResource("7_whedg")
 day_configs = Array[ExtResource("6_5iq37")]([ExtResource("20_ouxbh"), ExtResource("21_3s12n"), ExtResource("22_ol715")])
+starting_day = 3
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
-
-[node name="Chicken" parent="." unique_id=891402727 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("13_f5xy7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.33593, 0.08372122, 23.77973)
-day_cycle_manager = NodePath("../DayCycleManager")
-
-[node name="SpawnPoints" type="Node3D" parent="." unique_id=826425382]
-
-[node name="Poin1" type="Marker3D" parent="SpawnPoints" unique_id=594902183]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.002428, 0, 20.697666)
-
-[node name="Poin6" type="Marker3D" parent="SpawnPoints" unique_id=96814100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.350462, 0, 0.37900925)
-
-[node name="Poin7" type="Marker3D" parent="SpawnPoints" unique_id=110882154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5280344, 1.9073486e-06, 29.015871)
-
-[node name="Poin8" type="Marker3D" parent="SpawnPoints" unique_id=1866753126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9784241, 1.9073486e-06, -20.45782)
-
-[node name="Poin5" type="Marker3D" parent="SpawnPoints" unique_id=835421682]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.076311, 0, -1.3237209)
-
-[node name="Poin2" type="Marker3D" parent="SpawnPoints" unique_id=315414868]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.038841, 0, -18.391977)
-
-[node name="Poin3" type="Marker3D" parent="SpawnPoints" unique_id=1389006781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.061127, -1.9073486e-06, -17.53314)
-
-[node name="Poin4" type="Marker3D" parent="SpawnPoints" unique_id=2044818085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.009777, 3.8146973e-06, 21.847286)
-
-[node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=173154967]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.335952, 0, 25.445408)
-
-[node name="Enemies" type="Node" parent="." unique_id=637664481]
-
-[node name="Poss" parent="." unique_id=300202430 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("9_whedg")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.76583, 1.4305115e-06, 19.218952)
-day_cycle_manager = NodePath("../DayCycleManager")
-
-[node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=818375413]
 
@@ -307,3 +264,47 @@ offset_right = 1809.0
 offset_bottom = 82.0
 text = "Day: 1"
 label_settings = SubResource("LabelSettings_uj04i")
+
+[node name="Player" parent="." unique_id=393122508 instance=ExtResource("2_yntwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
+
+[node name="Chicken" parent="." unique_id=891402727 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("13_f5xy7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.33593, 0.08372122, 23.77973)
+day_cycle_manager = NodePath("../DayCycleManager")
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=826425382]
+
+[node name="Poin1" type="Marker3D" parent="SpawnPoints" unique_id=594902183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.002428, 0, 20.697666)
+
+[node name="Poin6" type="Marker3D" parent="SpawnPoints" unique_id=96814100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.350462, 0, 0.37900925)
+
+[node name="Poin7" type="Marker3D" parent="SpawnPoints" unique_id=110882154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5280344, 1.9073486e-06, 29.015871)
+
+[node name="Poin8" type="Marker3D" parent="SpawnPoints" unique_id=1866753126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9784241, 1.9073486e-06, -20.45782)
+
+[node name="Poin5" type="Marker3D" parent="SpawnPoints" unique_id=835421682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.076311, 0, -1.3237209)
+
+[node name="Poin2" type="Marker3D" parent="SpawnPoints" unique_id=315414868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.038841, 0, -18.391977)
+
+[node name="Poin3" type="Marker3D" parent="SpawnPoints" unique_id=1389006781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.061127, -1.9073486e-06, -17.53314)
+
+[node name="Poin4" type="Marker3D" parent="SpawnPoints" unique_id=2044818085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.009777, 3.8146973e-06, 21.847286)
+
+[node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=173154967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.335952, 0, 25.445408)
+
+[node name="Enemies" type="Node" parent="." unique_id=637664481]
+
+[node name="Poss" parent="." unique_id=300202430 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("9_whedg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.76583, 1.4305115e-06, 19.218952)
+day_cycle_manager = NodePath("../DayCycleManager")
+
+[node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
