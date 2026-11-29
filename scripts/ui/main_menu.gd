@@ -2,6 +2,7 @@ extends Control
 
 const SKALA_NORMAL := Vector2(0.5, 0.5)
 const SKALA_TEKAN := Vector2(0.625, 0.625)
+const GAME_SCENE = "res://scenes/percobaan.tscn"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +20,9 @@ func _ready() -> void:
 		# Sambungkan efek membesar dan mengecil secara otomatis
 		tombol.button_down.connect(_animasi_skala.bind(tombol, SKALA_TEKAN))
 		tombol.button_up.connect(_animasi_skala.bind(tombol, SKALA_NORMAL))
+		
+	daftar_tombol[1].disabled = not SaveManager.has_save()
+	SaveManager.debug_get_save_path()
 
 
 func _animasi_skala(tombol: TextureButton, target_skala: Vector2) -> void:
@@ -33,11 +37,17 @@ func _process(delta: float) -> void:
 
 func _on_new_game_button_pressed() -> void:
 	await get_tree().create_timer(0.1).timeout
-	get_tree().change_scene_to_file("res://scenes/percobaan.tscn")
+	SaveManager.request_new_game()
 
+	if SaveManager.new_game_requested:
+		get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_continue_button_pressed() -> void:
-	pass # Replace with function body.
+	if not SaveManager.prepare_continue():
+		print("Save tidak tersedia.")
+		return
+
+	get_tree().change_scene_to_file(GAME_SCENE)
 
 
 func _on_quit_button_pressed() -> void:

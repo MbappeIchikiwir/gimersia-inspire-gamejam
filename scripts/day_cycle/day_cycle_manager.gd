@@ -42,7 +42,7 @@ func _ready() -> void:
 	start_day(starting_day)
 
 
-func start_day(day: int) -> void:
+func start_day(day: int, final_preparation: bool = false) -> void:
 	var config := _find_day_config(day)
 
 	if config == null:
@@ -54,7 +54,11 @@ func start_day(day: int) -> void:
 
 	day_changed.emit(current_day)
 	update_plant_growth(current_config)
-	
+
+	if final_preparation:
+		_start_final_preparation()
+		return
+
 	if current_config.preparation_duration > 0.0:
 		_start_preparation()
 	else:
@@ -159,17 +163,21 @@ func request_rest() -> void:
 
 	var next_day := current_day + 1
 	var next_config := _find_day_config(next_day)
+	var is_final_day := next_config == null
 
-	# Jika tidak ada DayConfig berikutnya, tetap di Preparation.
-	if next_config == null:
-		_start_final_preparation()
-		return
-	
-	if not SaveManager.save_next_day(next_day):
+	var save_day := current_day if is_final_day else next_day
+
+	if not SaveManager.save_next_day(save_day, is_final_day):
 		push_error("Gagal menyimpan progress.")
 		return
 
+	if is_final_day:
+		_start_final_preparation()
+		return
+
 	start_day(next_day)
+	
+
 func set_lahan_regeneration(active: bool) -> void:
 	for lahan in get_tree().get_nodes_in_group("saveable_plants"):
 		if is_instance_valid(lahan):
@@ -177,11 +185,11 @@ func set_lahan_regeneration(active: bool) -> void:
 			
 func _start_final_preparation() -> void:
 	current_phase = Phase.PREPARATION
+	set_lahan_regeneration(true)
 
 	phase_changed.emit(current_phase)
 	SoundManager.play_phase(current_phase)
 
-	# Hentikan timer agar tidak memicu perpindahan ke Combat.
 	phase_timer.set_phase(PhaseTimer.Phase.PREP)
 
 	print("Semua hari telah selesai. Pemain memasuki fase siang permanen.")
