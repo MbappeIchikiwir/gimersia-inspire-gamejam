@@ -46,7 +46,7 @@ func _on_day_changed(day: int) -> void:
 			"Untuk penjaga kebun yang baru,\n\nSelamat datang! Tugasmu adalah melindungi tanaman dari serangan ulat dan tikus. Gunakan waktu siang untuk bersiap karena hama akan datang saat malam tiba.\n\nGunakan W, A, S, D untuk bergerak, Shift untuk berlari, Klik Kiri atau K untuk menyerang, Space untuk dash, dan E untuk berinteraksi. Tekan Right Ctrl untuk membuka atau menutup tutorial.\n\nSaat siang, tanaman memulihkan kesehatannya. Kamu juga bisa mengambil telur ayam dengan E untuk memulihkan kesehatan. Jaga kebun ini baik-baik!",
 			"Mulai"
 		)
-	elif day_manager.current_config.is_boss and not _boar_warning_shown:
+	elif day_manager.current_config.is_boss and not SaveManager.final_day_completed and not _boar_warning_shown:
 		_boar_warning_shown = true
 		_show_message(
 			"Surat Peringatan",
