@@ -24,11 +24,12 @@ func _setup_day_cycle() -> void:
 	day_cycle_manager.final_day_completed.connect(_on_final_day_completed)
 
 	# Surat pembuka hanya ditampilkan pada hari pertama.
-	if day_cycle_manager.current_day == 1:
+	if day_cycle_manager.current_day == 1 and not SaveManager.has_seen_intro_letter():
 		_show_first_letter()
 
 
 func _show_first_letter() -> void:
+	SaveManager.mark_intro_letter_seen()
 	letter_label.text = """
 [center][font_size=24][b]Surat dari Pak RT[/b][/font_size]
 [font_size=16]Untuk Pendatang Baru[/font_size][/center]
