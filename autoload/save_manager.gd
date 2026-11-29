@@ -6,6 +6,7 @@ const SAVE_VERSION = 1
 
 var pending_save: Dictionary = {}
 var new_game_requested: bool = false
+var intro_letter_seen: bool = false
 
 
 # ==================================================
@@ -86,6 +87,7 @@ func prepare_continue() -> bool:
 
 func request_new_game() -> void:
 	pending_save.clear()
+	intro_letter_seen = false
 	new_game_requested = true
 
 	if has_save():
@@ -152,6 +154,7 @@ func save_next_day(next_day: int, final_day_completed: bool = false) -> bool:
 	var data := {
 		"save_version": SAVE_VERSION,
 		"current_day": next_day,
+		"intro_letter_seen": intro_letter_seen,
 		"final_day_completed": final_day_completed,
 		"player": player.get_save_data(),
 		"plants": plants_data
@@ -209,6 +212,8 @@ func apply_pending_save() -> bool:
 		push_error("SaveManager: Player tidak ditemukan.")
 		return false
 
+	intro_letter_seen = bool(pending_save.get("intro_letter_seen", false))
+
 	var player_data: Dictionary = pending_save.get("player", {})
 
 	if not player.has_method("apply_save_data"):
@@ -251,6 +256,21 @@ func apply_pending_save() -> bool:
 	pending_save.clear()
 
 	return true
+
+func has_seen_intro_letter() -> bool:
+	return intro_letter_seen
+
+
+func mark_intro_letter_seen() -> void:
+	intro_letter_seen = true
+
+	var data := read_save()
+	if data.is_empty():
+		return
+
+	data["intro_letter_seen"] = true
+	write_save(data)
+
 
 func has_pending_save() -> bool:
 	return not pending_save.is_empty()
