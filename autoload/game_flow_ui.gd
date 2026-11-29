@@ -148,6 +148,7 @@ func _on_action_button_pressed() -> void:
 		_canvas.hide()
 		_game_over = false
 		_intro_shown = false
+		SaveManager.intro_letter_seen = false
 		_boar_warning_shown = false
 		_thanks_shown = false
 		get_tree().reload_current_scene()
