@@ -1,11 +1,15 @@
 extends Node
 
+const GAME_SCENE := "res://scenes/percobaan.tscn"
+const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
+
 var _canvas: CanvasLayer
 var _root: Control
 var _panel: PanelContainer
 var _title: Label
 var _message: Label
 var _action_button: Button
+var _secondary_button: Button
 var _game_over := false
 var _intro_shown := false
 var _boar_warning_shown := false
@@ -84,8 +88,13 @@ func on_plant_died() -> void:
 func _show_game_over(reason: String) -> void:
 	if _game_over:
 		return
+
 	_game_over = true
-	_show_message("GAME OVER", reason, "Ulangi")
+	_show_message("GAME OVER", reason, "Continue")
+	_secondary_button.text = "Main Menu"
+	_secondary_button.disabled = false
+	_secondary_button.show()
+	_action_button.disabled = not SaveManager.has_save()
 	get_tree().paused = true
 
 
@@ -130,6 +139,11 @@ func _build_ui() -> void:
 	_action_button.pressed.connect(_on_action_button_pressed)
 	layout.add_child(_action_button)
 
+	_secondary_button = Button.new()
+	_secondary_button.custom_minimum_size = Vector2(0, 44)
+	_secondary_button.pressed.connect(_on_secondary_button_pressed)
+	layout.add_child(_secondary_button)
+
 	_root.hide()
 
 
@@ -137,22 +151,51 @@ func _show_message(title_text: String, message_text: String, button_text: String
 	_title.text = title_text
 	_message.text = message_text
 	_action_button.text = button_text
-	_action_button.visible = true
+	_action_button.disabled = false
+	_action_button.show()
+	_secondary_button.hide()
+	_canvas.show()
 	_root.show()
 	get_tree().paused = true
 
 
 func _on_action_button_pressed() -> void:
 	if _game_over:
-		get_tree().paused = false
-		_canvas.hide()
-		_game_over = false
-		_intro_shown = false
-		SaveManager.intro_letter_seen = false
-		_boar_warning_shown = false
-		_thanks_shown = false
-		get_tree().reload_current_scene()
+		await _continue_from_save()
 		return
 
-	_canvas.hide()
+	_root.hide()
 	get_tree().paused = false
+
+
+func _on_secondary_button_pressed() -> void:
+	if _game_over:
+		await _return_to_main_menu()
+
+
+func _continue_from_save() -> void:
+	if not SaveManager.prepare_continue():
+		_message.text = "Save tidak tersedia atau tidak dapat dibaca."
+		_action_button.disabled = true
+		return
+
+	get_tree().paused = false
+	_reset_flow_state()
+	await TransitionManager.change_scene(GAME_SCENE)
+
+
+func _return_to_main_menu() -> void:
+	get_tree().paused = false
+	SaveManager.pending_save.clear()
+	SaveManager.new_game_requested = false
+	_reset_flow_state()
+	await TransitionManager.change_scene(MAIN_MENU_SCENE)
+
+
+func _reset_flow_state() -> void:
+	_game_over = false
+	_intro_shown = false
+	_boar_warning_shown = false
+	_thanks_shown = false
+	_root.hide()
+	_canvas.show()
