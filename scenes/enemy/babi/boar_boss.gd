@@ -3,6 +3,9 @@ extends Enemy
 class_name BoarBoss
 
 const WHITE_FLASH_SHADER = preload("res://assets/shader/white_flash.gdshader")
+const BOSS_HEALTH_BAR_SCENE = preload("res://scenes/ui/boss_health_bar.tscn")
+
+var boss_health_bar: BossHealthBar
 
 @export_group("Boss Attacks")
 @export var attacks: Array[AttackData] = []
@@ -27,6 +30,7 @@ signal health_changed(current_health: float, max_health: float)
 func _on_ready() -> void:
 	max_health = 750.0
 	reset_health()
+	spawn_health_bar()
 	_health.health_changed.connect(func(current: float, maximum: float):
 		health_changed.emit(current, maximum)
 	)
@@ -185,3 +189,17 @@ func flash_white(duration: float = 0.12) -> void:
 func take_damage(amount: float) -> void:
 	flash_white()
 	super.take_damage(amount)
+
+
+
+func spawn_health_bar() -> void:
+	var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
+	boss_health_bar = health_bar_scene as BossHealthBar
+
+	if boss_health_bar == null:
+		push_error("Boss: Scene bukan BossHealthBar.")
+		health_bar_scene.queue_free()
+		return
+
+	get_tree().current_scene.add_child(boss_health_bar)
+	boss_health_bar.show_boss(self)

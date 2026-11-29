@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://xdfe84pmh4ab" path="res://assets/sprites/boar_charge/boar_charge0001.png" id="1_5lplg"]
 [ext_resource type="Script" uid="uid://deovb2n6d6xmo" path="res://scenes/enemy/babi/boar_boss.gd" id="1_sdfmn"]
+[ext_resource type="Script" uid="uid://d13gweb1qy83u" path="res://scripts/attack_data.gd" id="2_6hhvl"]
 [ext_resource type="Texture2D" uid="uid://bn248bgbn15is" path="res://assets/sprites/boar_charge/boar_charge0002.png" id="2_h1d62"]
 [ext_resource type="Resource" uid="uid://pos28y4lpymn" path="res://scenes/enemy/babi/components/attack data/charge_attack.tres" id="2_lvjqe"]
 [ext_resource type="Resource" uid="uid://ba870hqcr467a" path="res://scenes/enemy/babi/components/attack data/tusk_swing.tres" id="3_6hhvl"]
@@ -639,7 +640,7 @@ height = 3.7460938
 [node name="Boar" type="CharacterBody3D" unique_id=555301906]
 collision_layer = 2
 script = ExtResource("1_sdfmn")
-attacks = Array[Object]([ExtResource("3_6hhvl"), ExtResource("2_lvjqe"), ExtResource("4_v70ij")])
+attacks = Array[ExtResource("2_6hhvl")]([ExtResource("3_6hhvl"), ExtResource("2_lvjqe"), ExtResource("4_v70ij")])
 max_health = 100.0
 move_speed = 4.0
 stop_distance = 2.5

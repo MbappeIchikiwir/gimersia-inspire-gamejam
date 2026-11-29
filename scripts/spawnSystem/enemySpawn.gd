@@ -18,6 +18,13 @@ signal enemy_count_changed(count: int)
 @export var auto_start: bool = false
 @export var container: Node
 
+@export_group("Boss")
+@export var boss_scene: PackedScene
+@export var boss_spawn_point: Node3D
+var boss_health_bar: BossHealthBar
+
+var active_boss: BoarBoss
+
 var current_config: DayConfig
 
 var _timer: Timer
@@ -131,3 +138,36 @@ func _on_enemy_removed() -> void:
 	_alive_count = maxi(_alive_count - 1, 0)
 	enemy_count_changed.emit(_alive_count)
 	print(_alive_count)
+
+func spawn_boss() -> BoarBoss:
+	if boss_scene == null or boss_spawn_point == null:
+		push_error("EnemySpawner: Konfigurasi boss belum lengkap.")
+		return null
+
+	if is_instance_valid(active_boss):
+		return active_boss
+
+	active_boss = boss_scene.instantiate() as BoarBoss
+
+	if active_boss == null:
+		push_error("EnemySpawner: Scene bukan BoarBoss.")
+		return null
+
+	var parent_node := container if container != null else get_parent()
+	parent_node.add_child(active_boss)
+
+	active_boss.global_position = boss_spawn_point.global_position
+
+	active_boss.died.connect(_on_boss_died, CONNECT_ONE_SHOT)
+
+	if is_instance_valid(boss_health_bar):
+		boss_health_bar.show_boss(active_boss)
+
+	return active_boss
+
+
+func _on_boss_died(_boss: Enemy) -> void:
+	if is_instance_valid(boss_health_bar):
+		boss_health_bar.hide()
+
+	active_boss = null

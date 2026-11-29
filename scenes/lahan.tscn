@@ -11,6 +11,8 @@
 size = Vector3(5, 0.10333252, 4)
 
 [node name="Lahan" type="Area3D" unique_id=1746492850]
+collision_layer = 3
+collision_mask = 2
 script = ExtResource("1_28i0b")
 growth_textures = Array[Texture2D]([ExtResource("2_ctfte"), ExtResource("3_fp04d")])
 
