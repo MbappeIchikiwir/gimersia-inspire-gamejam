@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://7lp7m1gl5dc1" path="res://scripts/health_bar.gd" id="22_c6jss"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
 [ext_resource type="FontFile" uid="uid://bv4u6svhcaceq" path="res://assets/fonts/Irish_Grover/IrishGrover-Regular.ttf" id="27_mhpmt"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="23_game_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -241,6 +242,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("23_game_hud")
 
 [node name="HealthBarBG" type="Sprite2D" parent="CanvasLayer2/GameUI" unique_id=856571654]
 position = Vector2(344.2, 36)
