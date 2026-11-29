@@ -1,46 +1,39 @@
 extends Node3D
 class_name EnemySpawner
-## Spawn musuh acak di dalam pagar (poligon dari titik-titik sudut pagar),
-## dengan syarat jarak minimal dari lahan. Tanpa collision.
-## Batas jumlah: per jenis (SpawnEntry.max_alive) dan total (max_total).
 
 signal enemy_spawned(enemy: Enemy)
 
-const LAHAN_GROUP: Lahan
-const MAX_TRIES: int = 30   # percobaan cari titik valid sebelum menyerah
+const MAX_TRIES: int = 10   # percobaan cari titik valid sebelum menyerah
 
 @export var entries: Array[SpawnEntry] = []
 @export var max_total: int = 10
 @export var spawn_interval: float = 3.0
 @export var auto_start: bool = true
-
-## Node induk pagar (mis. FencesParent). Posisi tiap anaknya dipakai sebagai
-## titik batas. Minimal 3 anak. Pagar otomatis tertutup.
-@export var fence: Node3D
-## true = batas diambil dari "selimut" terluar semua anak (urutan anak bebas,
-## tapi bagian pagar yang menjorok ke dalam ikut terhitung area).
-## false = batas mengikuti urutan anak sesuai keliling pagar.
-@export var use_convex_hull: bool = true
 ## Node tempat musuh dimasukkan. Kosong = parent dari spawner.
 @export var container: Node
 
 @export_group("Jarak dari lahan")
 @export var min_lahan_distance: float = 8.0
-@export var max_lahan_distance: float = 0.0   # 0 = tanpa batas jauh
+@export var max_lahan_distance: float = 20.0   # harus > min_lahan_distance
+## Tampilkan cincin area spawn (antara min dan max) di sekitar tiap lahan saat game jalan.
+@export var show_debug_area: bool = true
 
 var _counts: Dictionary = {}   # SpawnEntry -> jumlah hidup
 var _total: int = 0
 var _timer: Timer
-
-var _poly: PackedVector2Array = PackedVector2Array()   # pagar di bidang XZ
-var _bounds_min: Vector2
-var _bounds_max: Vector2
-var _spawn_y: float = 0.0
+var _lahan: Array[Node3D] = []
+var _rings: Dictionary = {}   # lahan -> MeshInstance3D (debug)
 
 
 func _ready() -> void:
-	if not _build_fence():
+	if max_lahan_distance <= min_lahan_distance:
+		push_error("EnemySpawner: max_lahan_distance harus lebih besar dari min_lahan_distance.")
 		return
+
+	# Daftar lahan dibuat sekali, lalu dijaga lewat signal (tanpa scan berulang).
+	_scan_lahan(get_tree().root)
+	get_tree().node_added.connect(_on_node_added)
+
 	_timer = Timer.new()
 	_timer.wait_time = spawn_interval
 	_timer.timeout.connect(spawn_one)
@@ -65,18 +58,8 @@ func spawn_one() -> void:
 	if entry == null:
 		return
 
-	var pos: Vector3
-	var found: bool = false
-	for i in MAX_TRIES:
-		var p := Vector3(
-			randf_range(_bounds_min.x, _bounds_max.x),
-			_spawn_y,
-			randf_range(_bounds_min.y, _bounds_max.y))
-		if _in_fence(p) and _lahan_ok(p):
-			pos = p
-			found = true
-			break
-	if not found:
+	var pos: Variant = _pick_position()
+	if pos == null:
 		return
 
 	var enemy := entry.scene.instantiate() as Enemy
@@ -107,47 +90,85 @@ func _pick_entry() -> SpawnEntry:
 	return open.pick_random() if not open.is_empty() else null
 
 
-# Baca titik sudut pagar sekali saja saat mulai.
-func _build_fence() -> bool:
-	if fence == null:
-		push_error("EnemySpawner: isi 'fence' dengan node yang berisi titik-titik pagar.")
-		return false
-	var y_sum: float = 0.0
-	var count: int = 0
-	for c in fence.get_children():
-		if c is Node3D:
-			_poly.append(Vector2(c.global_position.x, c.global_position.z))
-			y_sum += c.global_position.y
-			count += 1
-	if count < 3:
-		push_error("EnemySpawner: pagar butuh minimal 3 anak Node3D.")
-		return false
-	_spawn_y = y_sum / count
-	if use_convex_hull:
-		_poly = Geometry2D.convex_hull(_poly)
-	_bounds_min = _poly[0]
-	_bounds_max = _poly[0]
-	for v in _poly:
-		_bounds_min = _bounds_min.min(v)
-		_bounds_max = _bounds_max.max(v)
+# Pilih satu lahan acak, ambil titik acak di cincin min..max di sekelilingnya,
+# lalu pastikan tidak terlalu dekat dengan lahan lain. null = gagal.
+func _pick_position() -> Variant:
+	if _lahan.is_empty():
+		return null
+	var min_sq: float = min_lahan_distance * min_lahan_distance
+	var max_sq: float = max_lahan_distance * max_lahan_distance
+	for i in MAX_TRIES:
+		var base: Node3D = _lahan.pick_random()
+		var r: float = sqrt(lerpf(min_sq, max_sq, randf()))   # sebaran merata
+		var a: float = randf() * TAU
+		var p: Vector3 = base.global_position + Vector3(cos(a) * r, 0.0, sin(a) * r)
+		if _far_from_all_lahan(p, min_sq):
+			return p
+	return null
+
+
+func _far_from_all_lahan(p: Vector3, min_sq: float) -> bool:
+	for l in _lahan:
+		if p.distance_squared_to(l.global_position) < min_sq:
+			return false
 	return true
 
 
-func _in_fence(p: Vector3) -> bool:
-	return Geometry2D.is_point_in_polygon(Vector2(p.x, p.z), _poly)
+# ---------- Daftar lahan ----------
+
+func _scan_lahan(node: Node) -> void:
+	if node is Lahan:
+		_register_lahan(node)
+	for child in node.get_children():
+		_scan_lahan(child)
 
 
-# Cek jarak ke lahan terdekat. Tanpa lahan di scene = selalu valid.
-func _lahan_ok(pos: Vector3) -> bool:
-	var lahan: Array[Node] = get_tree().get_nodes_in_group(LAHAN_GROUP)
-	if lahan.is_empty():
-		return true
-	var nearest: float = INF
-	for n in lahan:
-		if n is Node3D:
-			nearest = minf(nearest, pos.distance_squared_to(n.global_position))
-	if nearest < min_lahan_distance * min_lahan_distance:
-		return false
-	if max_lahan_distance > 0.0 and nearest > max_lahan_distance * max_lahan_distance:
-		return false
-	return true
+func _on_node_added(node: Node) -> void:
+	if node is Lahan:
+		_register_lahan(node)
+
+
+func _register_lahan(node: Node3D) -> void:
+	if _lahan.has(node):
+		return
+	_lahan.append(node)
+	node.tree_exiting.connect(_unregister_lahan.bind(node), CONNECT_ONE_SHOT)
+	if show_debug_area:
+		_add_debug_ring(node)
+
+
+func _unregister_lahan(node: Node3D) -> void:
+	_lahan.erase(node)
+	if _rings.has(node):
+		_rings[node].queue_free()
+		_rings.erase(node)
+
+
+# ---------- Debug: cincin area spawn ----------
+
+# Torus yang dipipihkan = cincin datar dengan tepi dalam min, tepi luar max.
+func _add_debug_ring(lahan: Node3D) -> void:
+	var torus := TorusMesh.new()
+	torus.inner_radius = min_lahan_distance
+	torus.outer_radius = max_lahan_distance
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.3, 0.2, 0.35)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	torus.material = mat
+
+	var ring := MeshInstance3D.new()
+	ring.mesh = torus
+	ring.top_level = true   # tidak ikut skala/rotasi lahan, ukuran tetap sesuai angka
+	ring.scale = Vector3(1.0, 0.02, 1.0)
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ring)
+	_rings[lahan] = ring
+	_place_ring.call_deferred(lahan)   # tunggu posisi lahan final
+
+
+func _place_ring(lahan: Node3D) -> void:
+	if is_instance_valid(lahan) and _rings.has(lahan):
+		_rings[lahan].global_position = lahan.global_position + Vector3(0.0, 0.05, 0.0)
