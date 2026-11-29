@@ -1,4 +1,3 @@
-
 extends Node
 
 const SAVE_PATH = "user://savegame.json"
@@ -7,6 +6,7 @@ const SAVE_VERSION = 1
 var pending_save: Dictionary = {}
 var new_game_requested: bool = false
 var intro_letter_seen: bool = false
+var final_day_completed: bool = false
 
 
 # ==================================================
@@ -81,13 +81,13 @@ func prepare_continue() -> bool:
 
 	pending_save = data
 	new_game_requested = false
-
 	return true
 
 
 func request_new_game() -> void:
 	pending_save.clear()
 	intro_letter_seen = false
+	final_day_completed = false
 	new_game_requested = true
 
 	if has_save():
@@ -106,7 +106,6 @@ func request_new_game() -> void:
 func collect_plants_data() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var plants := get_tree().get_nodes_in_group("saveable_plants")
-
 	var used_ids: Dictionary = {}
 
 	for plant in plants:
@@ -125,7 +124,6 @@ func collect_plants_data() -> Array[Dictionary]:
 			return []
 
 		used_ids[plant_id] = true
-
 		result.append({
 			"id": plant_id,
 			"data": plant.get_save_data()
@@ -150,7 +148,6 @@ func save_next_day(next_day: int, final_day_completed: bool = false) -> bool:
 		return false
 
 	var plants_data := collect_plants_data()
-
 	var data := {
 		"save_version": SAVE_VERSION,
 		"current_day": next_day,
@@ -160,7 +157,11 @@ func save_next_day(next_day: int, final_day_completed: bool = false) -> bool:
 		"plants": plants_data
 	}
 
-	return write_save(data)
+	var success := write_save(data)
+	if success:
+		self.final_day_completed = final_day_completed
+	return success
+
 
 # ==================================================
 # CREATE NEW GAME SAVE
@@ -207,55 +208,49 @@ func apply_pending_save() -> bool:
 		return false
 
 	var player := get_tree().get_first_node_in_group("player")
-
 	if player == null:
 		push_error("SaveManager: Player tidak ditemukan.")
 		return false
 
-	intro_letter_seen = bool(pending_save.get("intro_letter_seen", false))
-
 	var player_data: Dictionary = pending_save.get("player", {})
-
 	if not player.has_method("apply_save_data"):
 		push_error("SaveManager: Player tidak memiliki apply_save_data().")
 		return false
 
-	player.apply_save_data(player_data)
-
-	var plant_lookup := get_plant_lookup()
+	var saved_day := int(pending_save.get("current_day", 1))
+	var final_completed := bool(pending_save.get("final_day_completed", false))
+	var saved_intro_seen := bool(pending_save.get("intro_letter_seen", false))
 	var plants_data: Array = pending_save.get("plants", [])
 
+	player.apply_save_data(player_data)
+	intro_letter_seen = saved_intro_seen
+	final_day_completed = final_completed
+
+	var plant_lookup := get_plant_lookup()
 	for entry in plants_data:
 		var plant_id := str(entry.get("id", ""))
-
 		if not plant_lookup.has(plant_id):
 			push_warning("SaveManager: Lahan tidak ditemukan: " + plant_id)
 			continue
 
 		var plant = plant_lookup[plant_id]
 		var plant_data: Dictionary = entry.get("data", {})
-
 		if plant.has_method("apply_save_data"):
 			plant.apply_save_data(plant_data)
 
-	var day_manager := get_tree().get_first_node_in_group("day_cycle_manager") as DayCycleManager
-
+	var day_manager := get_tree().get_first_node_in_group(
+		"day_cycle_manager"
+	) as DayCycleManager
 	if day_manager == null:
 		push_error("SaveManager: DayCycleManager tidak ditemukan.")
 		return false
 
-	var saved_day := int(pending_save.get("current_day", 1))
-	var final_completed := bool(
-		pending_save.get("final_day_completed", false)
-	)
-
-	day_manager.start_day(saved_day)
-
+	day_manager.start_day(saved_day, final_completed)
 	print("SaveManager: Continue ke hari ", saved_day)
 
 	pending_save.clear()
-
 	return true
+
 
 func has_seen_intro_letter() -> bool:
 	return intro_letter_seen
@@ -274,6 +269,7 @@ func mark_intro_letter_seen() -> void:
 
 func has_pending_save() -> bool:
 	return not pending_save.is_empty()
+
 
 func debug_get_save_path() -> void:
 	print("Save location: ", ProjectSettings.globalize_path(SAVE_PATH))
