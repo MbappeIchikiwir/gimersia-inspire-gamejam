@@ -32,7 +32,6 @@ signal health_changed(current_health: float, max_health: float)
 
 func _on_ready() -> void:
 	knockback_enabled = false
-	max_health = 300.0
 	reset_health()
 	spawn_health_bar()
 
