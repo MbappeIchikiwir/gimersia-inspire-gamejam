@@ -13,7 +13,7 @@ var _thanks_shown := false
 
 
 func _ready() -> void:
-	_process_mode = Node.PROCESS_MODE_ALWAYS
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
 
 
