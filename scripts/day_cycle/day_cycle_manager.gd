@@ -36,6 +36,7 @@ func _ready() -> void:
 	phase_timer.phase_finished.connect(_on_phase_finished)
 	enemy_spawner.enemy_count_changed.connect(_on_enemy_count_changed)
 	enemy_spawner.boss_defeated.connect(_on_boss_defeated)
+	GameFlowUI.register_day_cycle_manager(self)
 
 	if SaveManager.has_pending_save():
 		return
