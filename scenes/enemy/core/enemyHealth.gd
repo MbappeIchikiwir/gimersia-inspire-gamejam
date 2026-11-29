@@ -4,6 +4,7 @@ class_name EnemyHealth
 signal depleted
 signal health_changed(current: float, max: float)
 
+
 var max_health: float
 var current: float
 var is_dead: bool = false
@@ -34,6 +35,6 @@ func take_damage(amount: float) -> void:
 func kill() -> void:
 	if is_dead:
 		return
-
+	
 	is_dead = true
 	depleted.emit()

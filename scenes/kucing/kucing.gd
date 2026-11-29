@@ -22,6 +22,8 @@ enum State { ORBIT, CHASE, ATTACK }
 @export var attack_hit_delay: float = 0.25      # jeda dari mulai animasi sampai damage kena
 @export var attack_duration: float = 0.5
 @export var hitbox_offset: float = 0.6          # jarak pusat hitbox di depan kucing
+@export var hitbox_size: Vector3 = Vector3(1.2, 1.0, 1.4)   # X = lebar, Y = tinggi, Z = panjang ke depan
+@export var hitbox_height: float = 0.3          # tinggi pusat hitbox dari kaki kucing
 @export_flags_3d_physics var enemy_collision_mask: int = 2   # layer tempat musuh berada (tikus/ulat = layer 2)
 
 @export_group("Orbit")
@@ -63,14 +65,22 @@ func _setup_attack_area() -> void:
 		push_warning("Kucing: node AreaAttack tidak ditemukan.")
 		return
 
-	# Simpan tinggi shape, lalu buang offset X/Z supaya posisi hitbox dikontrol penuh dari script.
+	# Tinggi, ukuran, dan offset shape dikontrol penuh dari script (lewat hitbox_height / hitbox_size),
+	# jadi posisi sisa dari scene hasil salinan musuh tidak berpengaruh.
+	_area_y = hitbox_height
+
+	var cs: CollisionShape3D = null
 	if attack_area.get_child_count() > 0:
-		var shape_node := attack_area.get_child(0) as Node3D
-		if shape_node != null:
-			_area_y = attack_area.position.y + shape_node.position.y
-			shape_node.position = Vector3.ZERO
+		cs = attack_area.get_child(0) as CollisionShape3D
+
+	if cs == null:
+		push_warning("Kucing: AreaAttack tidak punya CollisionShape3D.")
 	else:
-		_area_y = attack_area.position.y
+		var box := BoxShape3D.new()
+		box.size = hitbox_size
+		cs.shape = box
+		cs.position = Vector3.ZERO
+		cs.disabled = false
 
 	# Area ini hanya untuk mendeteksi musuh: tidak perlu berada di layer manapun.
 	attack_area.collision_layer = 0
@@ -197,18 +207,9 @@ func _try_attack() -> void:
 # Beri damage ke semua musuh yang sedang berada di dalam hitbox.
 func _apply_hit() -> void:
 	if attack_area == null:
-		print("[Kucing] AreaAttack tidak ada")
 		return
 
-	var bodies := attack_area.get_overlapping_bodies()
-	print("[Kucing] HIT overlap=", bodies.size(),
-		" | mask=", attack_area.collision_mask,
-		" | areaPos=", attack_area.global_position,
-		" | enemyPos=", _enemy.global_position if _enemy else null)
-	for b in bodies:
-		print("    - ", b.name, " enemy_group=", b.is_in_group(enemy_group))
-
-	for body in bodies:
+	for body in attack_area.get_overlapping_bodies():
 		var e := body as Node
 		if e == null or not is_instance_valid(e):
 			continue
@@ -217,7 +218,8 @@ func _apply_hit() -> void:
 		if "is_dead" in e and e.is_dead:
 			continue
 		if e.has_method("take_damage"):
-			e.take_damage(damage)
+			e.take_damage(damage, global_position)   # posisi kucing = arah dorongan
+
 
 # ---------- Idle keliling lahan ----------
 

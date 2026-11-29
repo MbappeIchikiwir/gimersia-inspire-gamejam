@@ -280,8 +280,9 @@ shape = SubResource("CapsuleShape3D_71j4m")
 transform = Transform3D(0.16577028, 0, 0, 0, 0.16577028, 0, 0, 0, 0.16577028, 0, 0.5094267, 0)
 double_sided = false
 sprite_frames = SubResource("SpriteFrames_gxfs2")
-animation = &"walk"
-frame_progress = 0.76647085
+animation = &"dead"
+frame = 15
+frame_progress = 1.0
 
 [node name="Shadow" type="Sprite3D" parent="Visual" unique_id=181430810]
 transform = Transform3D(0.26415685, 0, 0, 0, -4.230255e-09, 0.26415685, 0, -0.09677695, -1.1546663e-08, 0, 0.017469645, 2.1504126e-08)
