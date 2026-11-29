@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dvd0ssgcxx7rp" path="res://scenes/ui/pause_menu.tscn" id="2_7eb2b"]
 [ext_resource type="PackedScene" uid="uid://dr831lsjk88ta" path="res://scenes/player/player.tscn" id="2_yntwj"]
 [ext_resource type="PackedScene" uid="uid://comrpogmhsj6h" path="res://scenes/timeState/Time.tscn" id="3_8sg25"]
+[ext_resource type="PackedScene" uid="uid://dgqlnhyb2m76" path="res://scenes/ui/tutorial_menu.tscn" id="3_igxt2"]
 [ext_resource type="Script" uid="uid://ccoya4i5axl24" path="res://scripts/ambience_controller.gd" id="4_y5kws"]
 [ext_resource type="Script" uid="uid://bfj3mdi83auu4" path="res://scripts/day_cycle/day_config.gd" id="6_5iq37"]
 [ext_resource type="PackedScene" uid="uid://bv83lt880w4ui" path="res://scenes/enemy/babi/boar.tscn" id="7_igxt2"]
@@ -155,7 +156,7 @@ grow_horizontal = 0
 icon = ExtResource("15_a5ew6")
 flat = true
 
-[node name="PauseMenu" parent="CanvasLayer" unique_id=1208434555 instance=ExtResource("2_7eb2b")]
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1371743040 instance=ExtResource("2_7eb2b")]
 visible = false
 
 [node name="EnemySpawner" type="Node3D" parent="." unique_id=1812067532 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
@@ -192,7 +193,11 @@ starting_day = 3
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=818375413]
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=310744947]
+
+[node name="PauseMenu" parent="CanvasLayer2" unique_id=1208434555 instance=ExtResource("2_7eb2b")]
+
+[node name="TutorialMenu" parent="CanvasLayer2" unique_id=523359862 instance=ExtResource("3_igxt2")]
 
 [node name="GameUI" type="Control" parent="CanvasLayer2" unique_id=1677527701]
 layout_mode = 3
