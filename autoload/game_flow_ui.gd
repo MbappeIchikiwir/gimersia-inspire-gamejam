@@ -1,6 +1,7 @@
 extends Node
 
 var _canvas: CanvasLayer
+var _root: Control
 var _panel: PanelContainer
 var _title: Label
 var _message: Label
@@ -94,16 +95,21 @@ func _build_ui() -> void:
 	_canvas.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_canvas)
 
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_canvas.add_child(_root)
+
 	var backdrop := ColorRect.new()
 	backdrop.color = Color(0.0, 0.0, 0.0, 0.72)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_canvas.add_child(backdrop)
+	_root.add_child(backdrop)
 
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(620, 300)
+	_panel.size = Vector2(620, 300)
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.position = Vector2(-310, -150)
-	_canvas.add_child(_panel)
+	_root.add_child(_panel)
 
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 18)
@@ -124,7 +130,7 @@ func _build_ui() -> void:
 	_action_button.pressed.connect(_on_action_button_pressed)
 	layout.add_child(_action_button)
 
-	_canvas.hide()
+	_root.hide()
 
 
 func _show_message(title_text: String, message_text: String, button_text: String) -> void:
@@ -132,7 +138,7 @@ func _show_message(title_text: String, message_text: String, button_text: String
 	_message.text = message_text
 	_action_button.text = button_text
 	_action_button.visible = true
-	_canvas.show()
+	_root.show()
 	get_tree().paused = true
 
 
