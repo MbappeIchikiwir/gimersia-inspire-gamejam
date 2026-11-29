@@ -6,6 +6,7 @@ const SAVE_VERSION = 1
 var pending_save: Dictionary = {}
 var new_game_requested: bool = false
 var intro_letter_seen: bool = false
+var final_day_completed: bool = false
 
 
 # ==================================================
@@ -86,6 +87,7 @@ func prepare_continue() -> bool:
 func request_new_game() -> void:
 	pending_save.clear()
 	intro_letter_seen = false
+	final_day_completed = false
 	new_game_requested = true
 
 	if has_save():
@@ -155,7 +157,10 @@ func save_next_day(next_day: int, final_day_completed: bool = false) -> bool:
 		"plants": plants_data
 	}
 
-	return write_save(data)
+	var success := write_save(data)
+	if success:
+		self.final_day_completed = final_day_completed
+	return success
 
 
 # ==================================================
@@ -219,6 +224,7 @@ func apply_pending_save() -> bool:
 
 	player.apply_save_data(player_data)
 	intro_letter_seen = saved_intro_seen
+	final_day_completed = final_completed
 
 	var plant_lookup := get_plant_lookup()
 	for entry in plants_data:
