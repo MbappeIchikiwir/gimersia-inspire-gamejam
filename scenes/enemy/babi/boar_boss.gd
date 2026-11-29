@@ -28,6 +28,7 @@ var white_material: ShaderMaterial
 signal health_changed(current_health: float, max_health: float)
 
 func _on_ready() -> void:
+	knockback_enabled = false
 	max_health = 750.0
 	reset_health()
 	spawn_health_bar()
@@ -186,11 +187,9 @@ func flash_white(duration: float = 0.12) -> void:
 		duration
 	)
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, from_position: Variant = null) -> void:
 	flash_white()
-	super.take_damage(amount)
-
-
+	super.take_damage(amount, from_position)
 
 func spawn_health_bar() -> void:
 	var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
@@ -201,5 +200,18 @@ func spawn_health_bar() -> void:
 		health_bar_scene.queue_free()
 		return
 
+	boss_health_bar.boss = self
+
 	get_tree().current_scene.add_child(boss_health_bar)
-	boss_health_bar.show_boss(self)
+
+#func spawn_health_bar() -> void:
+	#var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
+	#boss_health_bar = health_bar_scene as BossHealthBar
+#
+	#if boss_health_bar == null:
+		#push_error("Boss: Scene bukan BossHealthBar.")
+		#health_bar_scene.queue_free()
+		#return
+#
+	#get_tree().current_scene.add_child(boss_health_bar)
+	#boss_health_bar.show_boss(self)

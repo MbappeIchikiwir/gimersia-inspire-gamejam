@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://8b6wsvrvi577" path="res://assets/model-3d/tree3.glb" id="12_gw3fx"]
 [ext_resource type="PackedScene" uid="uid://b2tjbj1k54e" path="res://assets/model-3d/ground_back.glb" id="14_c00ee"]
 [ext_resource type="Script" uid="uid://brj56gq7ovvup" path="res://scripts/tools/object_scatter.gd" id="14_n1psn"]
-[ext_resource type="PackedScene" uid="uid://b2p8315iwxcow" path="res://scenes/lahan.tscn" id="15_c00ee"]
+[ext_resource type="PackedScene" uid="uid://b2p8315iwxcow" path="res://scenes/lahan/lahan.tscn" id="15_c00ee"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1psn"]
 albedo_texture = ExtResource("1_4xfga")

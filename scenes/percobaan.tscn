@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://0ml8j3q4d2dc" path="res://scenes/paper.gd" id="13_ymbbf"]
 [ext_resource type="Texture2D" uid="uid://b5m4aeerer7uy" path="res://assets/textures/chrome_r69kGGGZvb.png" id="15_a5ew6"]
 [ext_resource type="Texture2D" uid="uid://dtd46wm5t75yv" path="res://assets/textures/background.jpeg" id="15_mp73e"]
+[ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="20_rrpgg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -56,15 +57,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 [node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
 script = ExtResource("9_0wgkg")
 enemy_scenes = Array[PackedScene]([ExtResource("10_f8xhy"), ExtResource("11_5iq37")])
-spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin4")]
+spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin3"), NodePath("../SpawnPoints/Poin4"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7")]
 spawn_radius = 3.0
+auto_start = true
 container = NodePath("../Enemies")
 boss_scene = ExtResource("7_igxt2")
 boss_spawn_point = NodePath("../BossSpawnPoint")
 metadata/_custom_type_script = "uid://c4s2g14fudycw"
 
 [node name="Time" parent="." unique_id=838476929 instance=ExtResource("3_8sg25")]
-prep_duration = 10.0
 combat_duration = 10.0
 
 [node name="AmbienceController" type="Node" parent="." unique_id=385226719 node_paths=PackedStringArray("phase_timer", "sun", "world_env")]
@@ -216,3 +217,5 @@ offset_bottom = 66.0
 grow_horizontal = 0
 icon = ExtResource("15_a5ew6")
 flat = true
+
+[node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
