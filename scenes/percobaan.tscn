@@ -59,8 +59,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08649731, -0.025561213, -0.
 [node name="Player" parent="." unique_id=393122508 instance=ExtResource("2_yntwj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 
-[node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1048099037]
 
 [node name="GameUI" type="CanvasLayer" parent="CanvasLayer" unique_id=729661036]
@@ -208,7 +206,7 @@ flat = true
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1208434555 instance=ExtResource("2_7eb2b")]
 
-[node name="EnemySpawner2" type="Node3D" parent="." unique_id=1812067532 node_paths=PackedStringArray("spawn_points", "container")]
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=1812067532 node_paths=PackedStringArray("spawn_points", "container")]
 script = ExtResource("9_0wgkg")
 enemy_scenes = Array[PackedScene]([ExtResource("10_f8xhy"), ExtResource("11_5iq37")])
 spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin3"), NodePath("../SpawnPoints/Poin4")]
