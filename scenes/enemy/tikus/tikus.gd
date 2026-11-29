@@ -1,7 +1,7 @@
 extends Enemy
 class_name EnemyTikus
 
-@export var area_offset: float = 0.7
+@export var area_offset: float = 0.1
 
 @onready var attack_area: Area3D = $AreaAttack
 
@@ -15,8 +15,7 @@ func _on_ready() -> void:
 	_area_y = shape_node.position.y
 	shape_node.position = Vector3.ZERO
 	attack_area.position.y = _area_y
-
-	max_health = 20.0
+	max_health = 100.0
 	reset_health()
 	move_speed = 4.5
 	damage = 3.0
@@ -40,13 +39,17 @@ func _physics_process(delta: float) -> void:
 func _update_attack_area() -> void:
 	if is_dead or attacking:
 		return
+
+	var offset: float = area_offset
 	if target != null:
 		var dir: Vector3 = target.global_position - global_position
 		dir.y = 0.0
-		if dir.length() > 0.05:
+		var dist: float = dir.length()
+		if dist > 0.05:
 			_facing_dir = dir.normalized()
-	attack_area.position = Vector3(_facing_dir.x * area_offset, _area_y, _facing_dir.z * area_offset)
+			offset = minf(area_offset, dist)   # jangan melewati target
 
+	attack_area.position = Vector3(_facing_dir.x * offset, _area_y, _facing_dir.z * offset)
 
 # ---------- Deteksi seperti hitbox boss ----------
 

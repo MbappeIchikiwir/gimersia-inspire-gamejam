@@ -31,6 +31,7 @@ var white_material: ShaderMaterial
 signal health_changed(current_health: float, max_health: float)
 
 func _on_ready() -> void:
+	knockback_enabled = false
 	max_health = 750.0
 	reset_health()
 	spawn_health_bar()
@@ -189,9 +190,9 @@ func flash_white(duration: float = 0.12) -> void:
 		duration
 	)
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, from_position: Variant = null) -> void:
 	flash_white()
-	super.take_damage(amount)
+	super.take_damage(amount, from_position)
 
 func spawn_health_bar() -> void:
 	var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()

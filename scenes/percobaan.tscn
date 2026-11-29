@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://0ml8j3q4d2dc" path="res://scenes/paper.gd" id="13_ymbbf"]
 [ext_resource type="Texture2D" uid="uid://b5m4aeerer7uy" path="res://assets/textures/chrome_r69kGGGZvb.png" id="15_a5ew6"]
 [ext_resource type="Texture2D" uid="uid://dtd46wm5t75yv" path="res://assets/textures/background.jpeg" id="15_mp73e"]
+[ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="20_rrpgg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -218,3 +219,5 @@ offset_bottom = 66.0
 grow_horizontal = 0
 icon = ExtResource("15_a5ew6")
 flat = true
+
+[node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
