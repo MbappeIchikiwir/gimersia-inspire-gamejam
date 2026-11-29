@@ -13,6 +13,11 @@
 [ext_resource type="PackedScene" uid="uid://ldq2h2pvq1tv" path="res://scenes/enemy/ulat/Ulat.tscn" id="10_f8xhy"]
 [ext_resource type="PackedScene" uid="uid://dsin0dx1cxi50" path="res://scenes/enemy/tikus/Tikus.tscn" id="11_5iq37"]
 [ext_resource type="PackedScene" uid="uid://b63qn77dauth5" path="res://scenes/chicken.tscn" id="13_f5xy7"]
+[ext_resource type="Texture2D" uid="uid://dtrhbkf4lyicj" path="res://assets/UI/In Game UI/Background Day.png" id="14_uni85"]
+[ext_resource type="Texture2D" uid="uid://bna0tb3d3s77b" path="res://assets/UI/In Game UI/Health Bar.png" id="14_ymbbf"]
+[ext_resource type="Script" uid="uid://dcchcdajypohq" path="res://scenes/HealthBar.gd" id="15_7eb2b"]
+[ext_resource type="Texture2D" uid="uid://cwm2ma3vj3l8f" path="res://assets/UI/In Game UI/Sign Siang.png" id="16_mp73e"]
+[ext_resource type="Texture2D" uid="uid://8ttf1fr1vrpr" path="res://assets/UI/In Game UI/Sign Malam.png" id="17_7eb2b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -48,6 +53,58 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1808341274]
 transform = Transform3D(1, 0, 0, 0, 0.7901846, 0.61286885, 0, -0.61286885, 0.7901846, 0, 3.8383412, 4.2724223)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1048099037]
+
+[node name="GameUI" type="CanvasLayer" parent="CanvasLayer" unique_id=729661036]
+
+[node name="HealthBar" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1118217004]
+
+[node name="HealthBar2" type="Sprite2D" parent="CanvasLayer/GameUI/HealthBar" unique_id=690283870]
+position = Vector2(199.5, 32.000004)
+scale = Vector2(0.6171875, 1.1600001)
+texture = ExtResource("14_ymbbf")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/GameUI/HealthBar" unique_id=2041934479]
+offset_left = 8.0
+offset_top = 18.0
+offset_right = 390.0
+offset_bottom = 45.0
+value = 100.0
+script = ExtResource("15_7eb2b")
+
+[node name="SignDay" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1836996706]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GameUI/SignDay" unique_id=451751896]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackgroundDay" type="Sprite2D" parent="CanvasLayer/GameUI/SignDay/TextureRect" unique_id=1453700009]
+position = Vector2(1024.4469, 52.75)
+scale = Vector2(0.5414508, 0.5414508)
+texture = ExtResource("14_uni85")
+
+[node name="SignSiang" type="Sprite2D" parent="CanvasLayer/GameUI/SignDay/TextureRect" unique_id=1738790660]
+position = Vector2(1105.25, 47.749985)
+scale = Vector2(0.5399998, 0.5399998)
+texture = ExtResource("16_mp73e")
+
+[node name="SignNight" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1798489706]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GameUI/SignNight" unique_id=253151269]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackgroundNight" type="Sprite2D" parent="CanvasLayer/GameUI/SignNight/TextureRect" unique_id=576649886]
+position = Vector2(1024.4469, 52.75)
+scale = Vector2(0.5414508, 0.5414508)
+texture = ExtResource("14_uni85")
+
+[node name="SignMalam" type="Sprite2D" parent="CanvasLayer/GameUI/SignNight/TextureRect" unique_id=1087005879]
+position = Vector2(1105.9375, 48.062572)
+scale = Vector2(0.5364294, 0.5364294)
+texture = ExtResource("17_7eb2b")
 
 [node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689 node_paths=PackedStringArray("spawn_points", "container")]
 script = ExtResource("9_0wgkg")
