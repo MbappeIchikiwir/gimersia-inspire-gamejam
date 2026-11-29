@@ -56,15 +56,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 [node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
 script = ExtResource("9_0wgkg")
 enemy_scenes = Array[PackedScene]([ExtResource("10_f8xhy"), ExtResource("11_5iq37")])
-spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin4")]
+spawn_points = [NodePath("../SpawnPoints")]
 spawn_radius = 3.0
+auto_start = true
 container = NodePath("../Enemies")
 boss_scene = ExtResource("7_igxt2")
 boss_spawn_point = NodePath("../BossSpawnPoint")
 metadata/_custom_type_script = "uid://c4s2g14fudycw"
 
 [node name="Time" parent="." unique_id=838476929 instance=ExtResource("3_8sg25")]
-prep_duration = 10.0
 combat_duration = 10.0
 
 [node name="AmbienceController" type="Node" parent="." unique_id=385226719 node_paths=PackedStringArray("phase_timer", "sun", "world_env")]

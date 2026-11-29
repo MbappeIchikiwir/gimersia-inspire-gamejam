@@ -12,10 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://dvxbencr2fp76" path="res://assets/textures/jagung/Jagung Dewasa Mati.png" id="7_1n1fy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uj04i"]
-size = Vector3(5, 0.10333252, 4)
+size = Vector3(5, 2.147171, 3.8134766)
 
 [node name="Lahan" type="Area3D" unique_id=1746492850]
-collision_layer = 3
+collision_layer = 11
 collision_mask = 2
 script = ExtResource("1_28i0b")
 growth_textures = Array[Texture2D]([ExtResource("2_fp04d"), ExtResource("3_f5m3v"), ExtResource("3_f5m3v"), ExtResource("4_hd72j")])
@@ -23,7 +23,7 @@ dead_textures = Array[Texture2D]([ExtResource("5_skjsg"), ExtResource("6_nipjh")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1383019805]
 script = ExtResource("2_ddlwm")
-max_health = 20.0
+max_health = 50.0
 metadata/_custom_type_script = "uid://dxbgm3kuoruf"
 
 [node name="Lahan" parent="." unique_id=442792349 instance=ExtResource("3_d5g51")]
@@ -34,11 +34,13 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.042220596, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=751502741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.028147064, 0)
+collision_layer = 9
+collision_mask = 3
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=886786672]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.100589156, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.5946966, 0)
 shape = SubResource("BoxShape3D_uj04i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=728745291]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.18946886, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.0270619, 0.13989258)
 shape = SubResource("BoxShape3D_uj04i")
