@@ -53,8 +53,6 @@ func _ready() -> void:
 	_movement = EnemyMovement.new(self)
 	_combat = EnemyCombat.new(self)
 
-	target = _find_player(get_tree().current_scene)
-
 	_targeting = EnemyTargeting.new(self)
 
 	_on_ready()
@@ -64,8 +62,6 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 
-	if target == null:
-		target = _find_player(get_tree().current_scene)
 	_targeting.update(delta)
 
 	if not is_on_floor():
@@ -118,8 +114,26 @@ func _is_target_in_range() -> bool:
 
 # Isi serangan. Dipanggil saat hit_delay selesai.
 func _perform_attack() -> void:
-	if target and target.has_method("take_damage"):
+	if not is_instance_valid(target):
+		return
+
+	var health: HealthComponent = null
+
+	if target is Player:
+		health = target.health_component
+		target.player_locomotion.apply_knockback(global_position, 5.0)
+
+	elif target is Lahan:
+		health = target.health_component
+
+	elif target.has_method("take_damage"):
 		target.take_damage(damage)
+		return
+
+	if health == null:
+		return
+
+	health.take_damage(damage)
 
 
 func _on_death() -> void:

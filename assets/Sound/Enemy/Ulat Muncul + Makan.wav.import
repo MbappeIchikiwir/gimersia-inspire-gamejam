@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://8u6rums5wau2"
+path="res://.godot/imported/Ulat Muncul + Makan.wav-ea9a091cb643d25e88cfd4bc256be95b.sample"
+
+[deps]
+
+source_file="res://assets/Sound/Enemy/Ulat Muncul + Makan.wav"
+dest_files=["res://.godot/imported/Ulat Muncul + Makan.wav-ea9a091cb643d25e88cfd4bc256be95b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

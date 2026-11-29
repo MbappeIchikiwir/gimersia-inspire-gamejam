@@ -60,6 +60,9 @@ func _update_target(delta: float) -> void:
 
 	if boss.target != null and not is_instance_valid(boss.target):
 		boss.target = null
+		
+	if boss.target is Lahan and boss.target.is_dead:
+		boss.target = null
 
 	var player: Player = boss._find_player(
 		boss.get_tree().current_scene
@@ -89,8 +92,11 @@ func _find_nearest_plant() -> Node3D:
 	var nearest: Node3D = null
 	var nearest_distance := INF
 
-	for node in boss.get_tree().get_nodes_in_group("saveable_plants"):
+	for node in boss.get_tree().get_nodes_in_group("targetable_plants"):
 		if not node is Node3D:
+			continue
+			
+		if not node is Lahan or node.is_dead:
 			continue
 
 		var plant := node as Node3D

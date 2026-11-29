@@ -35,7 +35,6 @@ func apply_growth_stage(stage: int) -> void:
 		push_warning("Lahan: Mesh tanaman belum diatur.")
 		return
 	current_growth_stage = clampi(stage, 0, growth_textures.size() - 1)
-	print(current_growth_stage)
 
 	var texture = growth_textures[current_growth_stage]
 
