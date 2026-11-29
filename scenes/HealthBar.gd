@@ -1,7 +1,9 @@
 extends ProgressBar
+class_name PlayerHealthUI
 
-func update_health(current_health: int) -> void:
+func update_health(current_health: float, max: float) -> void:
 	value = current_health
+	max_value = max
 
 	var fill = StyleBoxFlat.new()
 

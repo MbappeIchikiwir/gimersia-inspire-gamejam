@@ -3,7 +3,7 @@ class_name Player
 
 var health = 100
 
-@onready var health_bar = get_node ("../CanvasLayer/GameUI/HealthBar/ProgressBar")
+@onready var health_bar : PlayerHealthUI = get_node ("../CanvasLayer/GameUI/HealthBar/ProgressBar")
 @onready var player_input: PlayerInput = $Components/PlayerInput
 @onready var player_locomotion: PlayerLocomotion = $Components/PlayerLocomotion
 @onready var anim_player: AnimationHandler = $Components/AnimationHandler
@@ -27,9 +27,7 @@ var health = 100
 
 
 func _ready() -> void:
-	health_bar.max_value = 100
-	health_bar.min_value = 0
-	health_bar.update_health(health)
+	health_bar.update_health(health, health_component.max_health)
 	
 	player_locomotion.start(self)
 	player_combat.start(self)
