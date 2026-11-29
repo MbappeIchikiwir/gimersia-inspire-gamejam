@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b4uk52nfsxybo"
+path="res://.godot/imported/Preparation Phase.mp3-8793fa3ef683036ebf8dc6c445f75da5.mp3str"
+
+[deps]
+
+source_file="res://assets/Sound/BGM/Preparation Phase.mp3"
+dest_files=["res://.godot/imported/Preparation Phase.mp3-8793fa3ef683036ebf8dc6c445f75da5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

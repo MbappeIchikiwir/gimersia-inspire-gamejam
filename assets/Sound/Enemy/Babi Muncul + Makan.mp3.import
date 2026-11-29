@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bm0utxt0utdny"
+path="res://.godot/imported/Babi Muncul + Makan.mp3-3aa118429cc34813e970b097ade12cc3.mp3str"
+
+[deps]
+
+source_file="res://assets/Sound/Enemy/Babi Muncul + Makan.mp3"
+dest_files=["res://.godot/imported/Babi Muncul + Makan.mp3-3aa118429cc34813e970b097ade12cc3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

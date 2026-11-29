@@ -84,7 +84,6 @@ transition_duration = 3.0
 [node name="DayCycleManager" type="Node" parent="." unique_id=1091593011 node_paths=PackedStringArray("phase_timer", "enemy_spawner")]
 script = ExtResource("7_whedg")
 day_configs = Array[ExtResource("6_5iq37")]([ExtResource("7_f5xy7"), ExtResource("8_uni85"), ExtResource("13_7eb2b")])
-starting_day = 2
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
 
