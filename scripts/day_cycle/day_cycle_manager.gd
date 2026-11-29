@@ -92,25 +92,29 @@ func _start_preparation() -> void:
 	)
 
 
+
 func _start_night() -> void:
 	current_phase = Phase.COMBAT
 	set_lahan_regeneration(false)
 	_combat_timer_finished = false
 
 	phase_changed.emit(current_phase)
-	
+
 	SoundManager.play_phase(current_phase, current_config.is_boss)
 
 	enemy_spawner.apply_day_config(current_config)
 	enemy_spawner.start()
-	
+
 	if current_config.is_boss:
 		enemy_spawner.spawn_boss()
+
+	phase_timer.set_enemy_count(enemy_spawner.alive_count)
 
 	phase_timer.start_phase(
 		PhaseTimer.Phase.COMBAT,
 		current_config.combat_min_duration
 	)
+
 
 
 func _start_rest() -> void:
@@ -140,8 +144,11 @@ func _on_phase_finished(phase: PhaseTimer.Phase) -> void:
 func _on_enemy_count_changed(count: int) -> void:
 	print("Musuh tersisa: ", count)
 
+	phase_timer.set_enemy_count(count)
+
 	if current_phase == Phase.COMBAT:
 		_check_rest_condition()
+
 
 
 func _check_rest_condition() -> void:

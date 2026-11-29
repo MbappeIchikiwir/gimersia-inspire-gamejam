@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SaveManager="*uid://cm3eokilqgp11"
 SoundManager="*uid://c5bpl2papxomd"
+TransitionManager="*uid://nc5l3eqfegvy"
 
 [display]
 

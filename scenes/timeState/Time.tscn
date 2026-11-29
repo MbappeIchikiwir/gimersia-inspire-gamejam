@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://comrpogmhsj6h"]
 
 [ext_resource type="Script" uid="uid://ryy4tp6u5jmy" path="res://scenes/timeState/PhaseTimer.gd" id="1_l34ai"]
+[ext_resource type="FontFile" uid="uid://bv4u6svhcaceq" path="res://assets/fonts/Irish_Grover/IrishGrover-Regular.ttf" id="2_nw5tv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7nbs0"]
+font = ExtResource("2_nw5tv")
+font_size = 47
 
 [node name="Time" type="Node" unique_id=838476929]
 script = ExtResource("1_l34ai")
@@ -11,12 +16,16 @@ script = ExtResource("1_l34ai")
 layer = 100
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=674342860]
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 20.0
-offset_bottom = 43.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -263.0
+offset_top = 21.0
+offset_right = 273.0
+offset_bottom = 146.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
-text = "0"
+text = "Waktu sebelum Malam : 0"
+label_settings = SubResource("LabelSettings_7nbs0")
 horizontal_alignment = 1

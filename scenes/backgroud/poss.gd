@@ -25,6 +25,7 @@ func _update_interaction() -> void:
 
 
 
+
 func interact() -> void:
 	if day_cycle_manager == null:
 		push_warning("RestSpot: DayCycleManager belum dihubungkan.")
@@ -33,4 +34,6 @@ func interact() -> void:
 	if day_cycle_manager.current_phase != DayCycleManager.Phase.RESTING:
 		return
 
-	day_cycle_manager.request_rest()
+	await TransitionManager.run_with_fade(
+		day_cycle_manager.request_rest
+	)

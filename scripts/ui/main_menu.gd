@@ -40,14 +40,14 @@ func _on_new_game_button_pressed() -> void:
 	SaveManager.request_new_game()
 
 	if SaveManager.new_game_requested:
-		get_tree().change_scene_to_file(GAME_SCENE)
+		await TransitionManager.change_scene(GAME_SCENE)
 
 func _on_continue_button_pressed() -> void:
 	if not SaveManager.prepare_continue():
 		print("Save tidak tersedia.")
 		return
 
-	get_tree().change_scene_to_file(GAME_SCENE)
+	await TransitionManager.change_scene(GAME_SCENE)
 
 
 func _on_quit_button_pressed() -> void:

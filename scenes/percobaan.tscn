@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://cwm2ma3vj3l8f" path="res://assets/ui/In Game UI/Sign Siang.png" id="16_mp73e"]
 [ext_resource type="Texture2D" uid="uid://8ttf1fr1vrpr" path="res://assets/ui/In Game UI/Sign Malam.png" id="17_7eb2b"]
 [ext_resource type="Resource" uid="uid://b0n1uj67r8s8u" path="res://scripts/day_cycle/day_1.tres" id="20_ouxbh"]
+[ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="20_rrpgg"]
 [ext_resource type="Resource" uid="uid://b8rtr0xjallh8" path="res://scripts/day_cycle/day_2.tres" id="21_3s12n"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
 
@@ -206,7 +207,7 @@ flat = true
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1208434555 instance=ExtResource("2_7eb2b")]
 
-[node name="EnemySpawner" type="Node3D" parent="." unique_id=1812067532 node_paths=PackedStringArray("spawn_points", "container")]
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=1812067532 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
 script = ExtResource("9_0wgkg")
 enemy_scenes = Array[PackedScene]([ExtResource("10_f8xhy"), ExtResource("11_5iq37")])
 spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin3"), NodePath("../SpawnPoints/Poin4")]
@@ -277,3 +278,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.335952, 0, 25.445408)
 [node name="Poss" parent="." unique_id=300202430 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("9_whedg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.76583, 1.4305115e-06, 19.218952)
 day_cycle_manager = NodePath("../DayCycleManager")
+
+[node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
