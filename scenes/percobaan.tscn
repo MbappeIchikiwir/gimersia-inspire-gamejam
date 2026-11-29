@@ -28,7 +28,14 @@
 [ext_resource type="Script" uid="uid://7lp7m1gl5dc1" path="res://scripts/health_bar.gd" id="22_c6jss"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
 [ext_resource type="Script" uid="uid://xo8e7d3162va" path="res://scripts/ui/game_hud.gd" id="23_game_hud"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_4.tres" id="24_day4"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_5.tres" id="25_day5"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_6.tres" id="26_day6"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_7.tres" id="27_day7"]
 [ext_resource type="FontFile" uid="uid://bv4u6svhcaceq" path="res://assets/fonts/Irish_Grover/IrishGrover-Regular.ttf" id="27_mhpmt"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_8.tres" id="28_day8"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_9.tres" id="29_day9"]
+[ext_resource type="Resource" path="res://scripts/day_cycle/day_10.tres" id="30_day10"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -188,8 +195,8 @@ transition_duration = 3.0
 
 [node name="DayCycleManager" type="Node" parent="." unique_id=1091593011 node_paths=PackedStringArray("phase_timer", "enemy_spawner")]
 script = ExtResource("7_whedg")
-day_configs = Array[ExtResource("6_5iq37")]([ExtResource("20_ouxbh"), ExtResource("21_3s12n"), ExtResource("22_ol715")])
-starting_day = 3
+day_configs = Array[ExtResource("6_5iq37")]([ExtResource("20_ouxbh"), ExtResource("21_3s12n"), ExtResource("22_ol715"), ExtResource("24_day4"), ExtResource("25_day5"), ExtResource("26_day6"), ExtResource("27_day7"), ExtResource("28_day8"), ExtResource("29_day9"), ExtResource("30_day10")])
+starting_day = 6
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
 
@@ -211,7 +218,7 @@ position = Vector2(344.2, 36)
 scale = Vector2(1.0600001, 1.28)
 texture = ExtResource("21_8arjx")
 
-[node name="HealthBar" type="ProgressBar" parent="CanvasLayer2/GameUI" unique_id=1168131743]
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer2/GameUI" unique_id=1168131743 groups=["player_health_bar"]]
 layout_mode = 0
 offset_left = 19.0
 offset_top = 23.0

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DayConfig" format=3]
+
+[ext_resource type="Script" uid="uid://bfj3mdi83auu4" path="res://scripts/day_cycle/day_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+day_number = 8
+preparation_duration = 30.0
+combat_min_duration = 105.0
+enemy_health_multiplier = 1.4
+enemy_damage_multiplier = 1.25
+enemy_aggressiveness = 1.15
+spawn_rate = 4
+spawn_rate_speed = 1.1
+max_alive_enemies = 8
+worm_spawn_weight = 0.4
+rat_spawn_weight = 1.2
+plant_growth_stage = 3
