@@ -12,6 +12,7 @@ class_name Lahan
 @export var dead_textures: Array[Texture2D] = []
 
 
+var heal_timer: Timer
 var plant_mesh: MeshInstance3D
 var health_bar: ProgressBar
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	health_component.health_changed.connect(_update_health_bar)
 	plant_mesh = $Plant/Plane_057
 
+	create_heal_timer()
 	_create_health_bar()
 
 
@@ -140,3 +142,19 @@ func _on_lahan_died() -> void:
 			plant_mesh.set_surface_override_material(surface, new_material)
 
 	remove_from_group("targetable_plants")
+	
+func create_heal_timer() -> void:
+	heal_timer = Timer.new()
+	heal_timer.wait_time = 1.0
+	heal_timer.timeout.connect(_on_heal_timer_timeout)
+	add_child(heal_timer)
+
+func set_preparation_phase(active: bool) -> void:
+	if active and not is_dead:
+		heal_timer.start()
+	else:
+		heal_timer.stop()
+
+
+func _on_heal_timer_timeout() -> void:
+	health_component.heal(1.0)
