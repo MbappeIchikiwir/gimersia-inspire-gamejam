@@ -16,6 +16,9 @@ var boss_health_bar: BossHealthBar
 @onready var tusk_hitbox: BossAttackHitbox = $AttackHitBoxes/TuskHitbox
 @onready var ground_slam_hitbox: BossAttackHitbox = $AttackHitBoxes/GroundSlamHitBox
 
+const ATTACK_SFX = preload("res://assets/Sound/Player/Attack.wav")
+const DEATH_SFX = preload("res://assets/Sound/Enemy/Babi Mati.mp3")
+
 var boss_ai: BossAI
 var boss_locomotion: BossLocomotion
 var boss_combat: BossCombat

@@ -125,6 +125,7 @@
 [ext_resource type="Texture2D" uid="uid://db5fjp1u4fq5" path="res://assets/sprites/boar_tusk_swing/0017.png" id="97_ip6y7"]
 [ext_resource type="Texture2D" uid="uid://dyeq5j0eusedx" path="res://assets/sprites/boar_tusk_swing/0018.png" id="98_6qvj3"]
 [ext_resource type="Script" uid="uid://co7ctoiu6q61j" path="res://scenes/enemy/babi/components/boss_attack_hit_box.gd" id="125_6hhvl"]
+[ext_resource type="Script" uid="uid://chav58hkdjonh" path="res://assets/Sound/sfx_handler.gd" id="126_v70ij"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ca3yt"]
 render_priority = 0
@@ -700,3 +701,7 @@ script = ExtResource("125_6hhvl")
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.06591797, 1.034, 0)
 shape = SubResource("CapsuleShape3D_rs8fw")
 disabled = true
+
+[node name="SFXHandler" type="AudioStreamPlayer3D" parent="." unique_id=431348980]
+script = ExtResource("126_v70ij")
+metadata/_custom_type_script = "uid://chav58hkdjonh"

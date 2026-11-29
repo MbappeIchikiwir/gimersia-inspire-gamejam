@@ -13,6 +13,7 @@ func _ready() -> void:
 	bgm_player = AudioStreamPlayer.new()
 	bgm_player.name = "BGMPlayer"
 	add_child(bgm_player)
+	bgm_player.volume_db = -12.0
 
 
 func play_phase(phase: DayCycleManager.Phase, is_boss: bool = false) -> void:

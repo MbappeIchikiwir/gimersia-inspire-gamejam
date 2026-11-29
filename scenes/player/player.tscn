@@ -67,6 +67,7 @@
 [ext_resource type="Texture2D" uid="uid://lp5j4p0urxg1" path="res://assets/sprites/player/walk/0014.png" id="31_8lfxt"]
 [ext_resource type="Texture2D" uid="uid://6mt5xbs4rgv7" path="res://assets/sprites/player/walk/0015.png" id="32_lclul"]
 [ext_resource type="Texture2D" uid="uid://de2daoboiukcm" path="res://assets/sprites/Shadow.png" id="61_pwfqx"]
+[ext_resource type="Script" uid="uid://chav58hkdjonh" path="res://assets/Sound/sfx_handler.gd" id="68_kssj8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uj04i"]
 animations = [{
@@ -339,10 +340,9 @@ script = ExtResource("1_8afob")
 transform = Transform3D(0.29906875, 0, 0, 0, 0.29906875, 0, 0, 0, 0.29906875, 0, 1.1973131, 0)
 double_sided = false
 sprite_frames = SubResource("SpriteFrames_uj04i")
-animation = &"hurt"
+animation = &"run"
 autoplay = "idle"
-frame = 7
-frame_progress = 1.0
+frame = 10
 
 [node name="Shadow" type="Sprite3D" parent="Visual" unique_id=717083528]
 transform = Transform3D(0.26415685, 0, 0, 0, -6.1930723e-09, 0.26415685, 0, -0.14168097, -1.1546663e-08, 0, 0.017, 0)
@@ -388,5 +388,14 @@ disabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=276358562]
 transform = Transform3D(1, 0, 0, 0, 0.7901846, 0.61286885, 0, -0.61286885, 0.7901846, 0, 3.8383412, 4.2724223)
+
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1184421758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5105381, 0)
+current = true
+
+[node name="SFXHandler" type="AudioStreamPlayer3D" parent="." unique_id=104215047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6840613, 0)
+script = ExtResource("68_kssj8")
+metadata/_custom_type_script = "uid://chav58hkdjonh"
 
 [connection signal="animation_finished" from="Visual/AnimatedSprite3D" to="Components/AnimationHandler" method="_on_animated_sprite_3d_animation_finished"]
