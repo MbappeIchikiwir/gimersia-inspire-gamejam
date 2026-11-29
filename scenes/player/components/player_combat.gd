@@ -37,6 +37,10 @@ func update_hitbox_position() -> void:
 	melee_hitbox.position.x = -0.695 if anim_handler.body.flip_h else 0.695
 
 func play_attack_animation(animation_name: StringName) -> void:
+	player.sfx_handler.play_sfx(
+		preload("res://assets/Sound/Player/Attack.wav"),
+		-4.0
+	)
 	anim_handler.body_anim_play("attack", true)
 
 func _on_attack_frame_changed(frame: int) -> void:

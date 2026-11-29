@@ -6,6 +6,7 @@ class_name Player
 @onready var anim_player: AnimationHandler = $Components/AnimationHandler
 @onready var player_combat: PlayerCombat = $Components/PlayerCombat
 @onready var health_component: HealthComponent = $Components/HealthComponent
+@onready var sfx_handler: SFXHandler = $SFXHandler
 
 @export_group("Movemnet")
 @export var move_speed = 5.0
@@ -19,6 +20,8 @@ class_name Player
 @export var _dash_range := 3.0
 @export var _dash_cooldown := 1.0
 @export_range(0.0, 0.8, 0.05) var _resistance := 0.0
+
+
 
 func _ready() -> void:
 	player_locomotion.start(self)
