@@ -1,4 +1,3 @@
-
 extends Enemy
 class_name BoarBoss
 
@@ -30,24 +29,23 @@ var white_material: ShaderMaterial
 
 signal health_changed(current_health: float, max_health: float)
 
+
 func _on_ready() -> void:
 	knockback_enabled = false
 	max_health = 750.0
 	reset_health()
 	spawn_health_bar()
+
 	_health.health_changed.connect(func(current: float, maximum: float):
 		health_changed.emit(current, maximum)
 	)
-	
-	target = null
 
+	target = null
 	tusk_base_x = absf(tusk_hitbox.hitbox_shape.position.x)
 	ground_slam_base_x = absf(ground_slam_hitbox.hitbox_shape.position.x)
 
 	setup_white_material()
-
 	boss_locomotion = BossLocomotion.new(self)
-
 	boss_combat = BossCombat.new(self, attacks)
 	add_child(boss_combat)
 
@@ -61,6 +59,34 @@ func _on_ready() -> void:
 		push_warning("[Boss] No AttackData assigned.")
 
 	play_boss_animation(&"idle")
+
+
+func apply_day_config(config: DayConfig) -> void:
+	if config == null:
+		return
+
+	max_health *= maxf(config.enemy_health_multiplier, 0.1)
+	reset_health()
+
+	if boss_combat == null:
+		return
+
+	var scaled_attacks: Array[AttackData] = []
+	var aggression := maxf(config.enemy_aggressiveness, 0.1)
+
+	for attack in boss_combat.attacks:
+		if attack == null:
+			continue
+
+		var scaled_attack := attack.duplicate(true) as AttackData
+		scaled_attack.damage *= maxf(config.enemy_damage_multiplier, 0.1)
+		scaled_attack.cooldown = maxf(
+			scaled_attack.cooldown / aggression,
+			0.1
+		)
+		scaled_attacks.append(scaled_attack)
+
+	boss_combat.attacks = scaled_attacks
 
 
 func _physics_process(delta: float) -> void:
@@ -102,7 +128,6 @@ func get_attack_hitbox(hitbox_name: StringName) -> BossAttackHitbox:
 
 func _on_facing_changed(left: bool) -> void:
 	var direction := -1.0 if left else 1.0
-
 	tusk_hitbox.position.x = -1.16 if left else 1.16
 	ground_slam_hitbox.position.x = -0.5 if left else 0.5
 
@@ -129,19 +154,12 @@ func _on_depleted() -> void:
 	queue_free()
 
 
-# ========================================
-# WHITE FLASH
-# ========================================
-
 func setup_white_material() -> void:
 	white_material = ShaderMaterial.new()
 	white_material.shader = WHITE_FLASH_SHADER
-
 	boss_sprite.material_override = white_material
-
 	boss_sprite.frame_changed.connect(_update_sprite_texture)
 	boss_sprite.animation_changed.connect(_update_sprite_texture)
-
 	_update_sprite_texture()
 
 
@@ -153,7 +171,6 @@ func _update_sprite_texture() -> void:
 		boss_sprite.animation,
 		boss_sprite.frame
 	)
-
 	white_material.set_shader_parameter("sprite_texture", texture)
 
 
@@ -180,9 +197,7 @@ func flash_white(duration: float = 0.12) -> void:
 		return
 
 	var tween := create_tween()
-
 	set_white_amount(1.0)
-
 	tween.tween_method(
 		set_white_amount,
 		1.0,
@@ -190,9 +205,11 @@ func flash_white(duration: float = 0.12) -> void:
 		duration
 	)
 
+
 func take_damage(amount: float, from_position: Variant = null) -> void:
 	flash_white()
 	super.take_damage(amount, from_position)
+
 
 func spawn_health_bar() -> void:
 	var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
@@ -204,17 +221,4 @@ func spawn_health_bar() -> void:
 		return
 
 	boss_health_bar.boss = self
-
 	get_tree().current_scene.add_child(boss_health_bar)
-
-#func spawn_health_bar() -> void:
-	#var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
-	#boss_health_bar = health_bar_scene as BossHealthBar
-#
-	#if boss_health_bar == null:
-		#push_error("Boss: Scene bukan BossHealthBar.")
-		#health_bar_scene.queue_free()
-		#return
-#
-	#get_tree().current_scene.add_child(boss_health_bar)
-	#boss_health_bar.show_boss(self)
