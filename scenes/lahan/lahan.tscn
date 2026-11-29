@@ -12,7 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://dvxbencr2fp76" path="res://assets/textures/jagung/Jagung Dewasa Mati.png" id="7_1n1fy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uj04i"]
-size = Vector3(5, 2.147171, 3.8134766)
+size = Vector3(5, 1, 4.005)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gx0rs"]
+size = Vector3(4.965332, 0.061645508, 3.9399414)
 
 [node name="Lahan" type="Area3D" unique_id=1746492850]
 collision_layer = 11
@@ -32,15 +35,15 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.016439915, -0.042220
 [node name="Plant" parent="." unique_id=370082727 instance=ExtResource("4_5x88x")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.042220596, 0)
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=728745291]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.6113918, 0)
+shape = SubResource("BoxShape3D_uj04i")
+
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=751502741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.028147064, 0)
 collision_layer = 9
 collision_mask = 3
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=886786672]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.5946966, 0)
-shape = SubResource("BoxShape3D_uj04i")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=728745291]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.0270619, 0.13989258)
-shape = SubResource("BoxShape3D_uj04i")
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.036987305, -0.09243513, 0.009155273)
+shape = SubResource("BoxShape3D_gx0rs")
