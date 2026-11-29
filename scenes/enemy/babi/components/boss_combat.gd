@@ -14,6 +14,7 @@ const RUN_ATTACK_MAX_DURATION: float = 1.2
 const RUN_ATTACK_MAX_DISTANCE: float = 8.0
 
 var attack_cooldown_timer: float = 0.0
+var aggression_multiplier: float = 1.0
 
 var boss: BoarBoss
 var attacks: Array[AttackData] = []
@@ -65,8 +66,8 @@ func _update_cooldowns(delta: float) -> void:
 
 func _update_charge_movement(delta: float) -> void:
 	if is_charge_running:
-		boss.velocity.x = charge_direction.x * CHARGE_SPEED
-		boss.velocity.z = charge_direction.z * CHARGE_SPEED
+		boss.velocity.x = charge_direction.x * CHARGE_SPEED * aggression_multiplier
+		boss.velocity.z = charge_direction.z * CHARGE_SPEED * aggression_multiplier
 
 	elif is_sliding:
 		var horizontal_velocity := Vector3(
