@@ -16,8 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://b63qn77dauth5" path="res://scenes/chicken.tscn" id="13_f5xy7"]
 [ext_resource type="Script" uid="uid://0ml8j3q4d2dc" path="res://scenes/paper.gd" id="13_ymbbf"]
 [ext_resource type="Texture2D" uid="uid://dtrhbkf4lyicj" path="res://assets/ui/In Game UI/Background Day.png" id="14_uni85"]
-[ext_resource type="Texture2D" uid="uid://bna0tb3d3s77b" path="res://assets/ui/In Game UI/Health Bar.png" id="14_ymbbf"]
-[ext_resource type="Script" uid="uid://dcchcdajypohq" path="res://scenes/HealthBar.gd" id="15_7eb2b"]
 [ext_resource type="Texture2D" uid="uid://b5m4aeerer7uy" path="res://assets/textures/chrome_r69kGGGZvb.png" id="15_a5ew6"]
 [ext_resource type="Texture2D" uid="uid://dtd46wm5t75yv" path="res://assets/textures/background.jpeg" id="15_mp73e"]
 [ext_resource type="Texture2D" uid="uid://cwm2ma3vj3l8f" path="res://assets/ui/In Game UI/Sign Siang.png" id="16_mp73e"]
@@ -25,6 +23,8 @@
 [ext_resource type="Resource" uid="uid://b0n1uj67r8s8u" path="res://scripts/day_cycle/day_1.tres" id="20_ouxbh"]
 [ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="20_rrpgg"]
 [ext_resource type="Resource" uid="uid://b8rtr0xjallh8" path="res://scripts/day_cycle/day_2.tres" id="21_3s12n"]
+[ext_resource type="Texture2D" uid="uid://fny6rg7l32om" path="res://assets/ui/in_game_ui/Health Bar.png" id="21_8arjx"]
+[ext_resource type="Script" uid="uid://7lp7m1gl5dc1" path="res://scripts/health_bar.gd" id="22_c6jss"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
@@ -63,21 +63,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1048099037]
 
 [node name="GameUI" type="CanvasLayer" parent="CanvasLayer" unique_id=729661036]
-
-[node name="HealthBar" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1118217004]
-
-[node name="HealthBar2" type="Sprite2D" parent="CanvasLayer/GameUI/HealthBar" unique_id=690283870]
-position = Vector2(199.5, 32.000004)
-scale = Vector2(0.6171875, 1.1600001)
-texture = ExtResource("14_ymbbf")
-
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/GameUI/HealthBar" unique_id=2041934479]
-offset_left = 8.0
-offset_top = 18.0
-offset_right = 390.0
-offset_bottom = 45.0
-value = 100.0
-script = ExtResource("15_7eb2b")
 
 [node name="SignDay" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1836996706]
 
@@ -280,3 +265,36 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.
 day_cycle_manager = NodePath("../DayCycleManager")
 
 [node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=818375413]
+
+[node name="GameUI" type="Control" parent="CanvasLayer2" unique_id=1677527701]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBarBG" type="Sprite2D" parent="CanvasLayer2/GameUI" unique_id=856571654]
+position = Vector2(344.2, 36)
+scale = Vector2(1.0600001, 1.28)
+texture = ExtResource("21_8arjx")
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer2/GameUI" unique_id=1168131743]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 23.0
+offset_right = 669.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+script = ExtResource("22_c6jss")
+
+[node name="SignDay" type="TextureRect" parent="CanvasLayer2/GameUI" unique_id=1102326320]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SignNight" type="TextureRect" parent="CanvasLayer2/GameUI" unique_id=1116398496]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
