@@ -28,6 +28,8 @@ var health_bar: PlayerHealthBarUI
 
 func _ready() -> void:
 	player_locomotion.start(self)
+	if not health_component.died.is_connected(GameFlowUI.on_player_died):
+		health_component.died.connect(GameFlowUI.on_player_died)
 	player_combat.start(self)
 	anim_player.initialize(self)
 
