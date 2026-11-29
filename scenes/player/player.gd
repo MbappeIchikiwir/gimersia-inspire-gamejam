@@ -3,7 +3,10 @@ class_name Player
 
 var health: int = 100
 var max_health: int = 100
-@onready var health_bar: ProgressBar = get_node("../CanvasLayer2/GameUI/HealthBar")
+@onready var health_bar := get_node_or_null(
+    "../CanvasLayer2/GameUI/HealthBar"
+) as PlayerHealthBarUI
+
 @onready var player_input: PlayerInput = $Components/PlayerInput
 @onready var player_locomotion: PlayerLocomotion = $Components/PlayerLocomotion
 @onready var anim_player: AnimationHandler = $Components/AnimationHandler
@@ -26,20 +29,24 @@ var max_health: int = 100
 
 
 
+
 func _ready() -> void:
-	health_bar.update_health(health, health_component.max_health)
-	
 	player_locomotion.start(self)
 	player_combat.start(self)
 	anim_player.initialize(self)
+
 	health_component.damage_resistance = _resistance
-	
-	health_component.health_changed.connect(health_bar.update_health)
-	
-	health_bar.update_health(
-		health_component.current_health,
-		health_component.max_health
+
+	if health_bar == null:
+		push_error(
+	    "Player: HealthBar tidak ditemukan. Periksa NodePath scene."
 	)
+	else:
+		health_component.health_changed.connect(
+		health_bar.update_health
+	)
+	_refresh_health_bar()
+
 
 func _physics_process(delta: float) -> void:
 	player_locomotion.move(delta)
@@ -67,3 +74,14 @@ func apply_save_data(data:Dictionary):
 	_dash_cooldown = float(data.get("dash_cooldown", _dash_cooldown))
 	_speed = float(data.get("speed", _speed))
 	_resistance = clampf(float(data.get("resistance", _resistance)), 0.0, 0.8)
+	health_component.damage_resistance = _resistance
+	_refresh_health_bar()
+
+func _refresh_health_bar() -> void:
+	if health_bar == null:
+		return
+
+	health_bar.update_health(
+		health_component.current_health,
+		health_component.max_health
+	)

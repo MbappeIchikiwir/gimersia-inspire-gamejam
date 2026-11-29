@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://fny6rg7l32om" path="res://assets/ui/in_game_ui/Health Bar.png" id="21_8arjx"]
 [ext_resource type="Script" uid="uid://7lp7m1gl5dc1" path="res://scripts/health_bar.gd" id="22_c6jss"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
+[ext_resource type="FontFile" uid="uid://bv4u6svhcaceq" path="res://assets/fonts/Irish_Grover/IrishGrover-Regular.ttf" id="27_mhpmt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -42,6 +43,11 @@ background_color = Color(0.41762805, 0.5493688, 0.9999928, 1)
 background_energy_multiplier = 0.5
 sky = SubResource("Sky_mp73e")
 glow_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_uj04i"]
+font = ExtResource("27_mhpmt")
+font_size = 43
+font_color = Color(0, 0, 0, 1)
 
 [node name="World" type="Node3D" unique_id=1304762140]
 script = ExtResource("1_mp73e")
@@ -61,45 +67,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08649731, -0.025561213, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1048099037]
-
-[node name="GameUI" type="CanvasLayer" parent="CanvasLayer" unique_id=729661036]
-
-[node name="SignDay" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1836996706]
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GameUI/SignDay" unique_id=451751896]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-
-[node name="BackgroundDay" type="Sprite2D" parent="CanvasLayer/GameUI/SignDay/TextureRect" unique_id=1453700009]
-position = Vector2(-96.946655, 52.250004)
-scale = Vector2(0.5414508, 0.5414508)
-texture = ExtResource("14_uni85")
-
-[node name="SignSiang" type="Sprite2D" parent="CanvasLayer/GameUI/SignDay/TextureRect" unique_id=1738790660]
-position = Vector2(-16.143433, 47.24999)
-scale = Vector2(0.5399998, 0.5399998)
-texture = ExtResource("16_mp73e")
-
-[node name="SignNight" type="CanvasLayer" parent="CanvasLayer/GameUI" unique_id=1798489706]
-visible = false
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GameUI/SignNight" unique_id=253151269]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="BackgroundNight" type="Sprite2D" parent="CanvasLayer/GameUI/SignNight/TextureRect" unique_id=576649886]
-position = Vector2(1024.4469, 52.75)
-scale = Vector2(0.5414508, 0.5414508)
-texture = ExtResource("14_uni85")
-
-[node name="SignMalam" type="Sprite2D" parent="CanvasLayer/GameUI/SignNight/TextureRect" unique_id=1087005879]
-position = Vector2(1105.9375, 48.062572)
-scale = Vector2(0.5364294, 0.5364294)
-texture = ExtResource("17_7eb2b")
 
 [node name="Paper" type="Panel" parent="CanvasLayer" unique_id=1894760538]
 anchors_preset = 8
@@ -191,6 +158,7 @@ icon = ExtResource("15_a5ew6")
 flat = true
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1208434555 instance=ExtResource("2_7eb2b")]
+visible = false
 
 [node name="EnemySpawner" type="Node3D" parent="." unique_id=1812067532 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
 script = ExtResource("9_0wgkg")
@@ -289,12 +257,51 @@ value = 100.0
 show_percentage = false
 script = ExtResource("22_c6jss")
 
-[node name="SignDay" type="TextureRect" parent="CanvasLayer2/GameUI" unique_id=1102326320]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="SignDay" type="CanvasLayer" parent="CanvasLayer2/GameUI" unique_id=5198335]
 
-[node name="SignNight" type="TextureRect" parent="CanvasLayer2/GameUI" unique_id=1116398496]
-layout_mode = 0
-offset_right = 40.0
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/GameUI/SignDay" unique_id=1415121428]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
 offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="BackgroundDay" type="Sprite2D" parent="CanvasLayer2/GameUI/SignDay/TextureRect" unique_id=612502943]
+position = Vector2(-96.946655, 52.250004)
+scale = Vector2(0.5414508, 0.5414508)
+texture = ExtResource("14_uni85")
+
+[node name="SignSiang" type="Sprite2D" parent="CanvasLayer2/GameUI/SignDay/TextureRect" unique_id=69335889]
+position = Vector2(-16.143433, 47.24999)
+scale = Vector2(0.5399998, 0.5399998)
+texture = ExtResource("16_mp73e")
+
+[node name="SignNight" type="CanvasLayer" parent="CanvasLayer2/GameUI" unique_id=1159568706]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/GameUI/SignNight" unique_id=387223808]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="BackgroundNight" type="Sprite2D" parent="CanvasLayer2/GameUI/SignNight/TextureRect" unique_id=2018047351]
+position = Vector2(-94.946655, 52.250004)
+scale = Vector2(0.5414508, 0.5414508)
+texture = ExtResource("14_uni85")
+
+[node name="SignMalam" type="Sprite2D" parent="CanvasLayer2/GameUI/SignNight/TextureRect" unique_id=1901630942]
+position = Vector2(-13.456055, 47.562576)
+scale = Vector2(0.5364294, 0.5364294)
+texture = ExtResource("17_7eb2b")
+
+[node name="Label" type="Label" parent="CanvasLayer2/GameUI" unique_id=148122981]
+layout_mode = 0
+offset_left = 1684.0
+offset_top = 24.0
+offset_right = 1809.0
+offset_bottom = 82.0
+text = "Day: 1"
+label_settings = SubResource("LabelSettings_uj04i")
