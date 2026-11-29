@@ -291,6 +291,8 @@ func _execute_normal_attack(
 func _get_charge_direction() -> Vector3:
 	if boss.target == null or not is_instance_valid(boss.target):
 		return Vector3.RIGHT
+		
+	boss._visual.face_target(boss.target)
 
 	var direction: Vector3 = (
 		boss.target.global_position - boss.global_position

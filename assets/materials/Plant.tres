@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dy0t18xqa4xe1"]
 
 [ext_resource type="Shader" uid="uid://btlet0l4m3cr2" path="res://assets/shader/wind_plant.gdshader" id="1_e6ept"]
-[ext_resource type="Texture2D" uid="uid://d15xmgpxiosgj" path="res://assets/textures/Jagung Green.png" id="2_e6ept"]
+[ext_resource type="Texture2D" uid="uid://ciktkdx4rit23" path="res://assets/textures/jagung/Jagung Anak-anak_.png" id="2_e6ept"]
 
 [resource]
 render_priority = 0

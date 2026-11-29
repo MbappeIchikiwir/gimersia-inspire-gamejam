@@ -83,6 +83,7 @@ transition_duration = 3.0
 [node name="DayCycleManager" type="Node" parent="." unique_id=1091593011 node_paths=PackedStringArray("phase_timer", "enemy_spawner")]
 script = ExtResource("7_whedg")
 day_configs = Array[ExtResource("6_5iq37")]([ExtResource("7_f5xy7"), ExtResource("8_uni85"), ExtResource("13_7eb2b")])
+starting_day = 2
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
 
@@ -117,7 +118,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.061127, -1.9073486e-06, -
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.067047, 0, 22.34701)
 
 [node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=173154967]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 33.13037)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.335952, 0, 25.445408)
 
 [node name="Enemies" type="Node" parent="." unique_id=637664481]
 

@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://b2p8315iwxcow"]
 
 [ext_resource type="Script" uid="uid://bhnbe57ppoh5y" path="res://scripts/lahan.gd" id="1_28i0b"]
-[ext_resource type="Texture2D" uid="uid://d15xmgpxiosgj" path="res://assets/textures/Jagung Green.png" id="2_ctfte"]
 [ext_resource type="Script" uid="uid://dxbgm3kuoruf" path="res://scripts/health_component.gd" id="2_ddlwm"]
+[ext_resource type="Texture2D" uid="uid://ciktkdx4rit23" path="res://assets/textures/jagung/Jagung Anak-anak_.png" id="2_fp04d"]
 [ext_resource type="PackedScene" uid="uid://dr5qr62sccuhe" path="res://assets/model-3d/lahan.glb" id="3_d5g51"]
-[ext_resource type="Texture2D" uid="uid://61oiob8un00a" path="res://assets/textures/Jagung.png" id="3_fp04d"]
+[ext_resource type="Texture2D" uid="uid://dmj3cjlaf1bro" path="res://assets/textures/jagung/Jagung Remaja.png" id="3_f5m3v"]
 [ext_resource type="PackedScene" uid="uid://dam12mqcfld5u" path="res://assets/model-3d/tanaman.glb" id="4_5x88x"]
+[ext_resource type="Texture2D" uid="uid://budqqbnvk1nco" path="res://assets/textures/jagung/Jagung Mantap.png" id="4_hd72j"]
+[ext_resource type="Texture2D" uid="uid://b3anp1shefy1" path="res://assets/textures/jagung/Jagung Anak-anak Mati.png" id="5_skjsg"]
+[ext_resource type="Texture2D" uid="uid://dhj615pb41u8" path="res://assets/textures/jagung/Jagung Remaja Mati.png" id="6_nipjh"]
+[ext_resource type="Texture2D" uid="uid://dvxbencr2fp76" path="res://assets/textures/jagung/Jagung Dewasa Mati.png" id="7_1n1fy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uj04i"]
 size = Vector3(5, 0.10333252, 4)
@@ -14,10 +18,12 @@ size = Vector3(5, 0.10333252, 4)
 collision_layer = 3
 collision_mask = 2
 script = ExtResource("1_28i0b")
-growth_textures = Array[Texture2D]([ExtResource("2_ctfte"), ExtResource("3_fp04d")])
+growth_textures = Array[Texture2D]([ExtResource("2_fp04d"), ExtResource("3_f5m3v"), ExtResource("3_f5m3v"), ExtResource("4_hd72j")])
+dead_textures = Array[Texture2D]([ExtResource("5_skjsg"), ExtResource("6_nipjh"), ExtResource("7_1n1fy"), ExtResource("7_1n1fy")])
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1383019805]
 script = ExtResource("2_ddlwm")
+max_health = 20.0
 metadata/_custom_type_script = "uid://dxbgm3kuoruf"
 
 [node name="Lahan" parent="." unique_id=442792349 instance=ExtResource("3_d5g51")]

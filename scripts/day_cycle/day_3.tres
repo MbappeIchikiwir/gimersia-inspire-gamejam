@@ -7,5 +7,5 @@ script = ExtResource("1_xj2ee")
 day_number = 3
 preparation_duration = 10.0
 is_boss = true
-plant_growth_stage = 1
+plant_growth_stage = 3
 metadata/_custom_type_script = "uid://bfj3mdi83auu4"

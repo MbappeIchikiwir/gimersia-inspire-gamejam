@@ -126,10 +126,6 @@
 [ext_resource type="Texture2D" uid="uid://dyeq5j0eusedx" path="res://assets/sprites/boar_tusk_swing/0018.png" id="98_6qvj3"]
 [ext_resource type="Script" uid="uid://co7ctoiu6q61j" path="res://scenes/enemy/babi/components/boss_attack_hit_box.gd" id="125_6hhvl"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uj04i"]
-radius = 0.45166016
-height = 2.2905037
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ca3yt"]
 render_priority = 0
 shader = ExtResource("5_lvjqe")
@@ -627,6 +623,10 @@ animations = [{
 "speed": 16.0
 }]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uj04i"]
+radius = 0.45166016
+height = 2.2905037
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_uj04i"]
 radius = 1.30568
 
@@ -645,10 +645,6 @@ max_health = 100.0
 move_speed = 4.0
 stop_distance = 2.5
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1646786783]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.05121267, 0.43187812, 0)
-shape = SubResource("CapsuleShape3D_uj04i")
-
 [node name="Visual" type="Node3D" parent="." unique_id=730880341]
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Visual" unique_id=216527875]
@@ -666,6 +662,10 @@ frame_progress = 1.0
 transform = Transform3D(0.96762913, 0, 0, 0, -1.6769706e-08, 0.96762913, 0, -0.38364613, -4.2296413e-08, 0, 0.0025904179, 0)
 double_sided = false
 texture = ExtResource("65_m5vom")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1646786783]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.05121267, 0.43187812, 0)
+shape = SubResource("CapsuleShape3D_uj04i")
 
 [node name="Components" type="Node" parent="." unique_id=574847725]
 
