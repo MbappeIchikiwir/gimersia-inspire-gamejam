@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dkx7c5yusb7op"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/title.png" id="1_m1kxf"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_uhagc"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/bg_main_menu.jpeg" id="1_x2yvf"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/new_game.png" id="2_x2yvf"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/continue.png" id="3_uhagc"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/quit_game.png" id="4_btxxm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ki444"]
+atlas = ExtResource("1_x2yvf")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn7o2"]
+atlas = ExtResource("1_m1kxf")
+region = Rect2(0, 333.2299, 1920, 434.57693)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oahka"]
+atlas = ExtResource("2_x2yvf")
+region = Rect2(29.934, 308.509, 1240, 180.774)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smxvn"]
+atlas = ExtResource("3_uhagc")
+region = Rect2(0, 269.6128, 1280.2394, 210.90253)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foswx"]
+atlas = ExtResource("4_btxxm")
+region = Rect2(0, 282.16656, 1280, 195.83801)
+
+[node name="MainMenu" type="Control" unique_id=1061966618]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uhagc")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1323350809]
+modulate = Color(0.6901961, 0.6901961, 0.6901961, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_ki444")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2030187715]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 225.0
+offset_right = 2014.0
+offset_bottom = 659.0
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_dn7o2")
+
+[node name="NewGameButton" type="TextureButton" parent="." unique_id=926579527]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 630.0
+offset_right = 1496.0
+offset_bottom = 810.0
+scale = Vector2(0.5, 0.5)
+texture_normal = SubResource("AtlasTexture_oahka")
+
+[node name="ContinueButton" type="TextureButton" parent="." unique_id=650080715]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 494.0
+offset_right = 1529.0
+offset_bottom = 704.0
+scale = Vector2(0.5, 0.5)
+texture_normal = SubResource("AtlasTexture_smxvn")
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=1082426624]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 754.0
+offset_right = 1521.0
+offset_bottom = 949.0
+scale = Vector2(0.5, 0.5)
+texture_normal = SubResource("AtlasTexture_foswx")
+
+[connection signal="pressed" from="NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
