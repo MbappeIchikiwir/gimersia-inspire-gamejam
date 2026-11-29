@@ -79,7 +79,8 @@ func update_plant_growth(config: DayConfig) -> void:
 func _start_preparation() -> void:
 	current_phase = Phase.PREPARATION
 	phase_changed.emit(current_phase)
-
+	SoundManager.play_phase(current_phase)
+	
 	phase_timer.start_phase(
 		PhaseTimer.Phase.PREP,
 		current_config.preparation_duration
@@ -91,6 +92,8 @@ func _start_night() -> void:
 	_combat_timer_finished = false
 
 	phase_changed.emit(current_phase)
+	
+	SoundManager.play_phase(current_phase, current_config.is_boss)
 
 	enemy_spawner.apply_day_config(current_config)
 	enemy_spawner.start()
