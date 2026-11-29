@@ -4,6 +4,7 @@ class_name DayCycleManager
 
 signal phase_changed(new_phase: Phase)
 signal day_changed(day: int)
+signal final_day_completed
 
 enum Phase {
 	PREPARATION,
@@ -179,6 +180,7 @@ func request_rest() -> void:
 		return
 
 	if is_final_day:
+		final_day_completed.emit()
 		_start_final_preparation()
 		return
 
