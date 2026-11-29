@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b2p8315iwxcow" path="res://scenes/lahan/lahan.tscn" id="8_1alyg"]
 [ext_resource type="PackedScene" uid="uid://dsin0dx1cxi50" path="res://scenes/enemy/tikus/Tikus.tscn" id="9_kt5qo"]
 [ext_resource type="PackedScene" uid="uid://ldq2h2pvq1tv" path="res://scenes/enemy/ulat/Ulat.tscn" id="10_0tovo"]
+[ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="11_q5lqi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xw8ke"]
 albedo_texture = ExtResource("1_7rf7w")
@@ -1082,3 +1083,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87001514, 0, -12.661766)
 [node name="Tikus" parent="." unique_id=619417268 instance=ExtResource("9_kt5qo")]
 
 [node name="Tikus2" parent="." unique_id=644805961 instance=ExtResource("9_kt5qo")]
+
+[node name="Kucing" parent="." unique_id=1622992564 instance=ExtResource("11_q5lqi")]
