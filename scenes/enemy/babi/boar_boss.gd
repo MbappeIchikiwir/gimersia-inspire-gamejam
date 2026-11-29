@@ -71,6 +71,9 @@ func apply_day_config(config: DayConfig) -> void:
 	var aggression := maxf(config.enemy_aggressiveness, 0.1)
 	move_speed *= aggression
 
+	if boss_combat != null:
+		boss_combat.aggression_multiplier = aggression
+
 	if boss_combat == null:
 		return
 
