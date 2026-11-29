@@ -5,15 +5,15 @@
 [resource]
 script = ExtResource("1")
 day_number = 3
-preparation_duration = 30.0
-combat_min_duration = 65.0
-enemy_health_multiplier = 1.05
-enemy_damage_multiplier = 0.9
-enemy_aggressiveness = 0.95
-spawn_rate = 5.2
-spawn_rate_speed = 1.0
-max_alive_enemies = 5
-worm_spawn_weight = 0.8
+preparation_duration = 30
+combat_min_duration = 90
+enemy_health_multiplier = 1
+enemy_damage_multiplier = 1
+enemy_aggressiveness = 1
+spawn_rate = 5
+spawn_rate_speed = 1
+max_alive_enemies = 4
+worm_spawn_weight = 0.6
 rat_spawn_weight = 0.4
 plant_growth_stage = 1
 metadata/_custom_type_script = "uid://bfj3mdi83auu4"

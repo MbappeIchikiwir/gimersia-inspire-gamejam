@@ -197,6 +197,7 @@ transition_duration = 3.0
 script = ExtResource("7_whedg")
 day_configs = Array[ExtResource("6_5iq37")]([ExtResource("20_ouxbh"), ExtResource("21_3s12n"), ExtResource("22_ol715"), ExtResource("24_day4"), ExtResource("25_day5"), ExtResource("26_day6"), ExtResource("27_day7"), ExtResource("28_day8"), ExtResource("29_day9"), ExtResource("30_day10")])
 starting_day = 6
+day_configs = Array[ExtResource("6_5iq37")]([ExtResource("20_ouxbh"), ExtResource("21_3s12n"), ExtResource("22_ol715"), ExtResource("24_day4"), ExtResource("25_day5")])
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
 

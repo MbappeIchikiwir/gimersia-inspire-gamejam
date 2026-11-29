@@ -15,7 +15,7 @@ func _on_ready() -> void:
 	_area_y = shape_node.position.y
 	shape_node.position = Vector3.ZERO
 	attack_area.position.y = _area_y
-	max_health = 100.0
+	max_health = 35.0
 	reset_health()
 	move_speed = 4.5
 	damage = 3.0
