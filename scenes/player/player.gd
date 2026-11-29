@@ -23,6 +23,7 @@ class_name Player
 func _ready() -> void:
 	player_locomotion.start(self)
 	player_combat.start(self)
+	anim_player.initialize(self)
 	health_component.damage_resistance = _resistance
 
 func _physics_process(delta: float) -> void:

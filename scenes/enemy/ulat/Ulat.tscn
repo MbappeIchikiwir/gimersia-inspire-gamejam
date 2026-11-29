@@ -261,7 +261,6 @@ shape = SubResource("CapsuleShape3D_71j4m")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Visual" unique_id=1298061559]
 transform = Transform3D(0.1413881, 0, 0, 0, 0.1413881, 0, 0, 0, 0.1413881, 0, 0.46591628, 0)
-shaded = true
 double_sided = false
 sprite_frames = SubResource("SpriteFrames_gxfs2")
 animation = &"walk"

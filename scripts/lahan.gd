@@ -8,18 +8,23 @@ class_name Lahan
 
 @export_group("Plant Growth")
 @export var growth_textures: Array[Texture2D] = []
+@export var dead_textures: Array[Texture2D] = []
+
+
 var plant_mesh: MeshInstance3D
 
 var current_growth_stage := 0
+var is_dead := false
 
 func _ready() -> void:
 	add_to_group("saveable_plants")
+	add_to_group("targetable_plants")
 	
 	health_component.died.connect(_on_lahan_died)
 	plant_mesh = $Plant/Plane_057
 	
 func apply_growth_stage(stage: int) -> void:
-	if growth_textures.is_empty():
+	if growth_textures.is_empty() or is_dead:
 		return
 
 	if plant_mesh == null:
@@ -43,6 +48,7 @@ func apply_growth_stage(stage: int) -> void:
 			new_material.set_shader_parameter("albedo_texture", texture)
 
 			plant_mesh.set_surface_override_material(surface, new_material)
+	
 
 func get_save_data() -> Dictionary:
 	return {
@@ -56,4 +62,21 @@ func apply_save_data(data:Dictionary):
 
 
 func _on_lahan_died() -> void:
-	print("Lahan hancur!")
+	if is_dead:
+		return
+
+	is_dead = true
+
+	var texture = dead_textures[current_growth_stage]
+	
+	for surface in range(plant_mesh.mesh.get_surface_count()):
+		var material = plant_mesh.get_active_material(surface)
+
+		if material is ShaderMaterial:
+			var new_material = material.duplicate() as ShaderMaterial
+
+			new_material.set_shader_parameter("albedo_texture", texture)
+
+			plant_mesh.set_surface_override_material(surface, new_material)
+
+	remove_from_group("targetable_plants")

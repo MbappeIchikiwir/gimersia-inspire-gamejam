@@ -94,6 +94,9 @@ func _start_night() -> void:
 
 	enemy_spawner.apply_day_config(current_config)
 	enemy_spawner.start()
+	
+	if current_config.is_boss:
+		enemy_spawner.spawn_boss()
 
 	phase_timer.start_phase(
 		PhaseTimer.Phase.COMBAT,
