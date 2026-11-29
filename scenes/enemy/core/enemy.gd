@@ -114,6 +114,7 @@ func _is_target_in_range() -> bool:
 
 # Isi serangan. Dipanggil saat hit_delay selesai.
 func _perform_attack() -> void:
+	print("damage ")
 	if not is_instance_valid(target):
 		return
 

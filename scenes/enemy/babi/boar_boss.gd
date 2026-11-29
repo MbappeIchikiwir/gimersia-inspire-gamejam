@@ -193,8 +193,6 @@ func take_damage(amount: float) -> void:
 	flash_white()
 	super.take_damage(amount)
 
-
-
 func spawn_health_bar() -> void:
 	var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
 	boss_health_bar = health_bar_scene as BossHealthBar
@@ -204,5 +202,18 @@ func spawn_health_bar() -> void:
 		health_bar_scene.queue_free()
 		return
 
+	boss_health_bar.boss = self
+
 	get_tree().current_scene.add_child(boss_health_bar)
-	boss_health_bar.show_boss(self)
+
+#func spawn_health_bar() -> void:
+	#var health_bar_scene := BOSS_HEALTH_BAR_SCENE.instantiate()
+	#boss_health_bar = health_bar_scene as BossHealthBar
+#
+	#if boss_health_bar == null:
+		#push_error("Boss: Scene bukan BossHealthBar.")
+		#health_bar_scene.queue_free()
+		#return
+#
+	#get_tree().current_scene.add_child(boss_health_bar)
+	#boss_health_bar.show_boss(self)

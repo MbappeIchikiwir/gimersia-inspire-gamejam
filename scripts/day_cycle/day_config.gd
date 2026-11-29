@@ -5,7 +5,8 @@ class_name DayConfig
 @export var day_number: int
 
 @export_group("Timer")
-@export var preparation_duration: float = 45.0
+#@export var preparation_duration: float = 45.0
+@export var preparation_duration: float = 10.0
 @export var combat_min_duration: float = 90.0
 
 @export_group("Enemy Stats")
