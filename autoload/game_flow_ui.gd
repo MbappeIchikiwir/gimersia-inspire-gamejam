@@ -17,14 +17,14 @@ func _ready() -> void:
 
 
 func register_day_cycle_manager(day_manager: DayCycleManager) -> void:
-	if not day_manager.phase_changed.is_connected(_on_phase_changed):
-		day_manager.phase_changed.connect(_on_phase_changed)
+	if not day_manager.day_changed.is_connected(_on_day_changed):
+		day_manager.day_changed.connect(_on_day_changed)
 	if not day_manager.final_day_completed.is_connected(_on_final_day_completed):
 		day_manager.final_day_completed.connect(_on_final_day_completed)
 
 
-func _on_phase_changed(phase: DayCycleManager.Phase) -> void:
-	if phase != DayCycleManager.Phase.PREPARATION or _game_over:
+func _on_day_changed(day: int) -> void:
+	if _game_over:
 		return
 
 	var day_manager := get_tree().get_first_node_in_group(
@@ -33,8 +33,9 @@ func _on_phase_changed(phase: DayCycleManager.Phase) -> void:
 	if day_manager == null or day_manager.current_config == null:
 		return
 
-	if day_manager.current_day == 1 and not _intro_shown:
+	if day == 1 and not SaveManager.has_seen_intro_letter():
 		_intro_shown = true
+		SaveManager.mark_intro_letter_seen()
 		_show_message(
 			"Surat dari Pemilik Kebun",
 			"Untuk penjaga kebun yang baru,\n\nSelamat datang! Tugasmu adalah melindungi tanaman dari serangan ulat dan tikus. Gunakan waktu siang untuk bersiap karena hama akan datang saat malam tiba.\n\nGunakan W, A, S, D untuk bergerak, Shift untuk berlari, Klik Kiri atau K untuk menyerang, Space untuk dash, dan E untuk berinteraksi. Tekan Right Ctrl untuk membuka atau menutup tutorial.\n\nSaat siang, tanaman memulihkan kesehatannya. Kamu juga bisa mengambil telur ayam dengan E untuk memulihkan kesehatan. Jaga kebun ini baik-baik!",
@@ -73,7 +74,7 @@ func on_plant_died() -> void:
 		return
 
 	for plant in plants:
-		if not is_instance_valid(plant) or not plant.is_dead:
+		if not is_instance_valid(plant) or not bool(plant.get("is_dead")):
 			return
 
 	_show_game_over("Semua tanaman di kebun telah mati.")
@@ -138,6 +139,11 @@ func _show_message(title_text: String, message_text: String, button_text: String
 func _on_action_button_pressed() -> void:
 	if _game_over:
 		get_tree().paused = false
+		_canvas.hide()
+		_game_over = false
+		_intro_shown = false
+		_boar_warning_shown = false
+		_thanks_shown = false
 		get_tree().reload_current_scene()
 		return
 
