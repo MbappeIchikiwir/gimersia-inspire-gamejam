@@ -68,11 +68,13 @@ func apply_day_config(config: DayConfig) -> void:
 	max_health *= maxf(config.enemy_health_multiplier, 0.1)
 	reset_health()
 
+	var aggression := maxf(config.enemy_aggressiveness, 0.1)
+	move_speed *= aggression
+
 	if boss_combat == null:
 		return
 
 	var scaled_attacks: Array[AttackData] = []
-	var aggression := maxf(config.enemy_aggressiveness, 0.1)
 
 	for attack in boss_combat.attacks:
 		if attack == null:
