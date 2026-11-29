@@ -1,6 +1,9 @@
 extends CharacterBody3D
 class_name Player
 
+var health: int = 100
+var max_health: int = 100
+@onready var health_bar: ProgressBar = get_node("../CanvasLayer2/GameUI/HealthBar")
 @onready var player_input: PlayerInput = $Components/PlayerInput
 @onready var player_locomotion: PlayerLocomotion = $Components/PlayerLocomotion
 @onready var anim_player: AnimationHandler = $Components/AnimationHandler
@@ -28,6 +31,13 @@ func _ready() -> void:
 	player_combat.start(self)
 	anim_player.initialize(self)
 	health_component.damage_resistance = _resistance
+	
+	health_component.health_changed.connect(health_bar.update_health)
+	
+	health_bar.update_health(
+		health_component.current_health,
+		health_component.max_health
+	)
 
 func _physics_process(delta: float) -> void:
 	player_locomotion.move(delta)

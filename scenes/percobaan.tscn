@@ -19,6 +19,8 @@
 [ext_resource type="Resource" uid="uid://b0n1uj67r8s8u" path="res://scripts/day_cycle/day_1.tres" id="20_ouxbh"]
 [ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="20_rrpgg"]
 [ext_resource type="Resource" uid="uid://b8rtr0xjallh8" path="res://scripts/day_cycle/day_2.tres" id="21_3s12n"]
+[ext_resource type="Texture2D" uid="uid://fny6rg7l32om" path="res://assets/ui/in_game_ui/Health Bar.png" id="21_8arjx"]
+[ext_resource type="Script" uid="uid://7lp7m1gl5dc1" path="res://scripts/health_bar.gd" id="22_c6jss"]
 [ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="22_ol715"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
@@ -218,3 +220,36 @@ icon = ExtResource("15_a5ew6")
 flat = true
 
 [node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=818375413]
+
+[node name="GameUI" type="Control" parent="CanvasLayer2" unique_id=1677527701]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBarBG" type="Sprite2D" parent="CanvasLayer2/GameUI" unique_id=856571654]
+position = Vector2(344.2, 36)
+scale = Vector2(1.0600001, 1.28)
+texture = ExtResource("21_8arjx")
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer2/GameUI" unique_id=1168131743]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 23.0
+offset_right = 669.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+script = ExtResource("22_c6jss")
+
+[node name="SignDay" type="TextureRect" parent="CanvasLayer2/GameUI" unique_id=1102326320]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SignNight" type="TextureRect" parent="CanvasLayer2/GameUI" unique_id=1116398496]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
