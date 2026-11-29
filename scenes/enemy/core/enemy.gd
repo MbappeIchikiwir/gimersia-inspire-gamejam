@@ -30,6 +30,7 @@ var _health: EnemyHealth
 var _visual: EnemyVisual
 var _movement: EnemyMovement
 var _combat: EnemyCombat
+
 var _targeting: EnemyTargeting
 
 # Properti read-only supaya kode lama (player, UI, dll) tetap bisa baca ini.
@@ -51,6 +52,7 @@ func _ready() -> void:
 	_visual = EnemyVisual.new(self, sprite)
 	_movement = EnemyMovement.new(self)
 	_combat = EnemyCombat.new(self)
+
 	_targeting = EnemyTargeting.new(self)
 
 	_on_ready()
@@ -112,8 +114,26 @@ func _is_target_in_range() -> bool:
 
 # Isi serangan. Dipanggil saat hit_delay selesai.
 func _perform_attack() -> void:
-	if target and target.has_method("take_damage"):
+	if not is_instance_valid(target):
+		return
+
+	var health: HealthComponent = null
+
+	if target is Player:
+		health = target.health_component
+		target.player_locomotion.apply_knockback(global_position, 5.0)
+
+	elif target is Lahan:
+		health = target.health_component
+
+	elif target.has_method("take_damage"):
 		target.take_damage(damage)
+		return
+
+	if health == null:
+		return
+
+	health.take_damage(damage)
 
 
 func _on_death() -> void:

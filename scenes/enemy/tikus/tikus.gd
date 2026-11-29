@@ -22,6 +22,7 @@ func _on_ready() -> void:
 	sight_radius = 3.0          # radius lihat tikus
 	lose_sight_delay = 0.5     # opsional
 	attack_cooldown = 2.0
+
 	attack_hit_delay = 0.25
 	attack_duration = 0.5
 	#print("Area pos: ", attack_area.position, " | Shape pos: ", attack_area.get_child(0).position)
@@ -42,7 +43,3 @@ func _update_attack_area() -> void:
 
 func _is_target_in_range() -> bool:
 	return target != null and attack_area.get_overlapping_bodies().has(target)
-
-func _perform_attack() -> void:
-	if target and target.has_method("take_damage"):
-		target.take_damage(damage)

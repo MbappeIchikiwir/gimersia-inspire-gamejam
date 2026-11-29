@@ -4,29 +4,39 @@ class_name AnimationHandler
 signal action_finished
 signal frame_changed(frame: int)
 
+var is_dead := false
 @export var body: AnimatedSprite3D
-@export var hand: AnimatedSprite3D
 
 var on_action := false
 
 func _ready() -> void:
-	hand.frame_changed.connect(_on_hand_frame_changed)
-	hand.animation_finished.connect(_on_hand_animation_finished)
+	body.frame_changed.connect(_on_frame_changed)
+	body.animation_finished.connect(_on_animation_finished)
+	
+func initialize(player: Player) -> void:
+	player.health_component.hurt.connect(hurt)
+	player.health_component.died.connect(_on_player_died)
 
-func body_anim_play(animation_name: StringName) -> void:
+func hurt() -> void:
+	body_anim_play("hurt", true)
+
+func _on_player_died() -> void:
+	body_anim_play("dead", true)
+	is_dead = true
+
+func body_anim_play(animation_name: String, is_action = false) -> void:
+	if is_dead:
+		return
+	on_action = is_action
 	body.play(animation_name)
 
-func play_action(action_name: StringName, is_action: bool) -> void:
-	on_action = is_action
-	hand.play(action_name)
+func _on_frame_changed() -> void:
+	frame_changed.emit(body.frame)
 
-func _on_hand_frame_changed() -> void:
-	frame_changed.emit(hand.frame)
-
-func _on_hand_animation_finished() -> void:
-	if not on_action:
+func _on_animation_finished() -> void:
+	if not on_action || body.animation == "dead":
 		return
 
-	hand.play("idle")
+	body.play("idle")
 	on_action = false
 	action_finished.emit()

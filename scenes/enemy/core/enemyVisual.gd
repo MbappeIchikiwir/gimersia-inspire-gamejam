@@ -19,10 +19,10 @@ func play_anim(anim_name: String) -> void:
 	if _sprite and _sprite.sprite_frames.has_animation(anim_name) and _sprite.animation != anim_name:
 		_sprite.play(anim_name)
 
-
+# Menunggu animasi "die" selesai (kalau ada). Pakai: await visual.play_death()
 func play_death() -> void:
-	if _sprite and _sprite.sprite_frames.has_animation("dead"):
-		_sprite.play("dead")
+	if _sprite and _sprite.sprite_frames.has_animation("die"):
+		_sprite.play("die")
 		await _sprite.animation_finished
 
 func face_target(target: Node3D) -> void:

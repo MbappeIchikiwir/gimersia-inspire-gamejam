@@ -5,11 +5,9 @@ class_name PlayerCombat
 var player: Player
 var anim_handler: AnimationHandler
 var player_input: PlayerInput
-var locomotion: PlayerLocomotion
 
 @export_group("Attacks")
 @export var melee_attack: AttackData
-@export var range_attack: AttackData
 
 @onready var melee_hitbox: Area3D = $"../../HitBox"
 @onready var melee_shape: CollisionShape3D = $"../../HitBox/HitBoxShape"
@@ -20,7 +18,6 @@ func start(owner: Player) -> void:
 	player = owner
 	anim_handler = player.anim_player
 	player_input = player.player_input
-	locomotion = player.player_locomotion
 
 	melee_hitbox.monitoring = true
 	deactivate_hitbox()
@@ -33,27 +30,20 @@ func input_check() -> void:
 	if is_attacking:
 		return
 
-	if player_input.melee_attack:
+	if player_input.attack_input():
 		start_attack(melee_attack)
 
-	if player_input.range_attack_hold:
-		anim_handler.play_action("range_hold", false)
-
-	if player_input.range_attack_release:
-		start_attack(range_attack)
-
 func update_hitbox_position() -> void:
-	var direction = locomotion.facing_direction
-	melee_hitbox.position = direction * 0.8
+	melee_hitbox.position.x = -0.695 if anim_handler.body.flip_h else 0.695
 
 func play_attack_animation(animation_name: StringName) -> void:
-	anim_handler.play_action(animation_name, true)
+	anim_handler.body_anim_play("attack", true)
 
 func _on_attack_frame_changed(frame: int) -> void:
 	if not is_attacking or current_attack == null:
 		return
 
-	if anim_handler.hand.animation != current_attack.animation_name:
+	if anim_handler.body.animation != current_attack.animation_name:
 		return
 
 	var should_be_active := (
@@ -79,5 +69,14 @@ func _on_action_finished() -> void:
 	deactivate_hitbox()
 	finish_attack()
 
-func _on_enemy_detect(enemy: Enemy):
-	enemy.take_damage(melee_attack.damage)
+func _on_enemy_detect(body: Node3D) -> void:
+	if not body.is_in_group("enemy"):
+		return
+
+	if not body.has_method("take_damage"):
+		return
+
+	body.call(
+		"take_damage",
+		melee_attack.damage * player._damage
+	)

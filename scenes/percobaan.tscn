@@ -1,12 +1,24 @@
 [gd_scene format=3 uid="uid://b6pkl5uti2shb"]
 
 [ext_resource type="PackedScene" uid="uid://bhw5sy7xnrhk" path="res://scenes/map.tscn" id="1_lqthg"]
+[ext_resource type="Script" uid="uid://rjgpwwysoauq" path="res://scripts/main_game.gd" id="1_mp73e"]
 [ext_resource type="PackedScene" uid="uid://dr831lsjk88ta" path="res://scenes/player/player.tscn" id="2_yntwj"]
 [ext_resource type="PackedScene" uid="uid://comrpogmhsj6h" path="res://scenes/timeState/Time.tscn" id="3_8sg25"]
 [ext_resource type="Script" uid="uid://ccoya4i5axl24" path="res://scripts/ambience_controller.gd" id="4_y5kws"]
-[ext_resource type="PackedScene" uid="uid://dsin0dx1cxi50" path="res://scenes/enemy/tikus/Tikus.tscn" id="5_0wgkg"]
-[ext_resource type="PackedScene" uid="uid://ldq2h2pvq1tv" path="res://scenes/enemy/ulat/Ulat.tscn" id="6_yntwj"]
-[ext_resource type="PackedScene" uid="uid://b2p8315iwxcow" path="res://scenes/lahan.tscn" id="7_8sg25"]
+[ext_resource type="Script" uid="uid://bfj3mdi83auu4" path="res://scripts/day_cycle/day_config.gd" id="6_5iq37"]
+[ext_resource type="Resource" uid="uid://b0n1uj67r8s8u" path="res://scripts/day_cycle/day_1.tres" id="7_f5xy7"]
+[ext_resource type="PackedScene" uid="uid://bv83lt880w4ui" path="res://scenes/enemy/babi/boar.tscn" id="7_igxt2"]
+[ext_resource type="Script" uid="uid://bdnmocod025j6" path="res://scripts/day_cycle/day_cycle_manager.gd" id="7_whedg"]
+[ext_resource type="Resource" uid="uid://b8rtr0xjallh8" path="res://scripts/day_cycle/day_2.tres" id="8_uni85"]
+[ext_resource type="Script" uid="uid://c4s2g14fudycw" path="res://scripts/spawnSystem/enemySpawn.gd" id="9_0wgkg"]
+[ext_resource type="PackedScene" uid="uid://brc5inq83axq1" path="res://scenes/poss.tscn" id="9_whedg"]
+[ext_resource type="PackedScene" uid="uid://ldq2h2pvq1tv" path="res://scenes/enemy/ulat/Ulat.tscn" id="10_f8xhy"]
+[ext_resource type="PackedScene" uid="uid://dsin0dx1cxi50" path="res://scenes/enemy/tikus/Tikus.tscn" id="11_5iq37"]
+[ext_resource type="Resource" uid="uid://bhvtbwquy34ds" path="res://scripts/day_cycle/day_3.tres" id="13_7eb2b"]
+[ext_resource type="PackedScene" uid="uid://b63qn77dauth5" path="res://scenes/chicken.tscn" id="13_f5xy7"]
+[ext_resource type="Script" uid="uid://0ml8j3q4d2dc" path="res://scenes/paper.gd" id="13_ymbbf"]
+[ext_resource type="Texture2D" uid="uid://b5m4aeerer7uy" path="res://assets/textures/chrome_r69kGGGZvb.png" id="15_a5ew6"]
+[ext_resource type="Texture2D" uid="uid://dtd46wm5t75yv" path="res://assets/textures/background.jpeg" id="15_mp73e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -14,46 +26,193 @@ sky_horizon_color = Color(0.7269888, 1.0443118, 1.1999997, 1)
 ground_bottom_color = Color(0.59273016, 0.8108155, 0.88785833, 1)
 ground_horizon_color = Color(0.65863776, 1.0240322, 1.1999996, 1)
 
-[sub_resource type="Sky" id="Sky_k0juu"]
+[sub_resource type="Sky" id="Sky_mp73e"]
 sky_material = SubResource("ProceduralSkyMaterial_4wyf3")
 
 [sub_resource type="Environment" id="Environment_71j4m"]
 background_mode = 2
 background_color = Color(0.41762805, 0.5493688, 0.9999928, 1)
-sky = SubResource("Sky_k0juu")
+background_energy_multiplier = 0.5
+sky = SubResource("Sky_mp73e")
 glow_enabled = true
 
 [node name="World" type="Node3D" unique_id=1304762140]
+script = ExtResource("1_mp73e")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=342543387]
 environment = SubResource("Environment_71j4m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1337608601]
 transform = Transform3D(-0.8920127, -0.09156408, 0.44263935, 0.42327762, -0.5127828, 0.74692065, 0.15858674, 0.8536218, 0.49616572, 0, 6.0864086, -0.8943491)
-light_color = Color(1, 0.9686667, 0.53, 1)
+light_color = Color(0.95105034, 0.9216165, 0.82684344, 1)
 shadow_enabled = true
 
 [node name="Map" parent="." unique_id=1395991664 instance=ExtResource("1_lqthg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025561213, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08649731, -0.025561213, -0.027105331)
 
 [node name="Player" parent="." unique_id=393122508 instance=ExtResource("2_yntwj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1808341274]
-transform = Transform3D(1, 0, 0, 0, 0.91463304, 0.40428507, 0, -0.40428507, 0.91463304, 0, 3.4898639, 5.980164)
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
+script = ExtResource("9_0wgkg")
+enemy_scenes = Array[PackedScene]([ExtResource("10_f8xhy"), ExtResource("11_5iq37")])
+spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin4")]
+spawn_radius = 3.0
+container = NodePath("../Enemies")
+boss_scene = ExtResource("7_igxt2")
+boss_spawn_point = NodePath("../BossSpawnPoint")
+metadata/_custom_type_script = "uid://c4s2g14fudycw"
 
 [node name="Time" parent="." unique_id=838476929 instance=ExtResource("3_8sg25")]
+prep_duration = 10.0
+combat_duration = 10.0
 
 [node name="AmbienceController" type="Node" parent="." unique_id=385226719 node_paths=PackedStringArray("phase_timer", "sun", "world_env")]
 script = ExtResource("4_y5kws")
 phase_timer = NodePath("../Time")
 sun = NodePath("../DirectionalLight3D")
 world_env = NodePath("../WorldEnvironment")
+sun_rotation_duration = 5.0
+prep_light_color = Color(0.9529412, 0.92156863, 0.827451, 1)
+combat_light_energy = 0.6
+combat_light_color = Color(0.6023982, 0.71123236, 1, 1)
+combat_sky_top_color = Color(0.15899453, 0.23190483, 0.7067165, 1)
+combat_sky_horizon_color = Color(0.16078432, 0.23137255, 0.7058824, 1)
+combat_ground_color = Color(0.057800006, 0.086020045, 0.34, 1)
+transition_duration = 3.0
 
-[node name="tikus" parent="." unique_id=619417268 instance=ExtResource("5_0wgkg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7584627, 0.57520485, 4.086903)
+[node name="DayCycleManager" type="Node" parent="." unique_id=1091593011 node_paths=PackedStringArray("phase_timer", "enemy_spawner")]
+script = ExtResource("7_whedg")
+day_configs = Array[ExtResource("6_5iq37")]([ExtResource("7_f5xy7"), ExtResource("8_uni85"), ExtResource("13_7eb2b")])
+phase_timer = NodePath("../Time")
+enemy_spawner = NodePath("../EnemySpawner")
 
-[node name="ulat" parent="." unique_id=2031096532 instance=ExtResource("6_yntwj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.178921, 0, 0)
+[node name="Chicken" parent="." unique_id=891402727 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("13_f5xy7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.33593, 0.08372122, 23.77973)
+day_cycle_manager = NodePath("../DayCycleManager")
 
-[node name="Lahan" parent="." unique_id=1746492850 instance=ExtResource("7_8sg25")]
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=826425382]
+
+[node name="Poin1" type="Marker3D" parent="SpawnPoints" unique_id=594902183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.002428, 0, 20.697666)
+
+[node name="Poin6" type="Marker3D" parent="SpawnPoints" unique_id=96814100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.350462, 0, 0.37900925)
+
+[node name="Poin7" type="Marker3D" parent="SpawnPoints" unique_id=110882154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5280344, 1.9073486e-06, 29.015871)
+
+[node name="Poin8" type="Marker3D" parent="SpawnPoints" unique_id=1866753126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9784241, 1.9073486e-06, -20.45782)
+
+[node name="Poin5" type="Marker3D" parent="SpawnPoints" unique_id=835421682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.076311, 0, -1.3237209)
+
+[node name="Poin2" type="Marker3D" parent="SpawnPoints" unique_id=315414868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.038841, 0, -18.391977)
+
+[node name="Poin3" type="Marker3D" parent="SpawnPoints" unique_id=1389006781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.061127, -1.9073486e-06, -17.53314)
+
+[node name="Poin4" type="Marker3D" parent="SpawnPoints" unique_id=2044818085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.009777, 3.8146973e-06, 21.847286)
+
+[node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=173154967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.335952, 0, 25.445408)
+
+[node name="Enemies" type="Node" parent="." unique_id=637664481]
+
+[node name="Poss" parent="." unique_id=300202430 node_paths=PackedStringArray("day_cycle_manager") instance=ExtResource("9_whedg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.76583, 1.4305115e-06, 19.218952)
+day_cycle_manager = NodePath("../DayCycleManager")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1780691332]
+
+[node name="Paper" type="Panel" parent="CanvasLayer" unique_id=1894760538]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.5
+offset_top = -251.5
+offset_right = 424.5
+offset_bottom = 251.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_ymbbf")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Paper" unique_id=1770433722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_mp73e")
+expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Paper" unique_id=2029419055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -349.0
+offset_top = -218.5
+offset_right = 352.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Paper/ScrollContainer" unique_id=351229224]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Paper/ScrollContainer/VBoxContainer" unique_id=1435974682]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "
+[center][font_size=24][b]Surat dari Pak RT[/b][/font_size]
+[font_size=16]Untuk Pendatang Baru[/font_size][/center]
+
+[font_size=16]Halo, Nak![/font_size]
+
+Selamat datang di desa kami! Saya Pak RT yang bertanggung jawab mengurus keamanan dan ketertiban warga di sini.
+
+Belakangan ini ada sedikit masalah yang mulai mengganggu aktivitas warga. Beberapa warga kami punya kesibukan masing-masing, sehingga pertanian menjadi sepi. Apalagi, hama pertanian mulai meresahkan.
+
+Nah, karena kamu sudah berada di sini, bagaimana kalau kamu ikut menggarap lahanmu seperti warga lainnya?
+
+[font_size=18][b]Ada satu hal penting![/b][/font_size]
+
+Hama biasanya mulai keluar ketika malam tiba. Mereka bisa menyerang tanaman, merusak ladang, bahkan mengganggu persediaan makanan warga.
+
+[color=brown][b]Jangan Sampai tanaman dirusak Hama![/b][/color]
+
+Kamu bisa memasang pagar, menyiapkan perlengkapan, atau meminta bantuan warga.
+
+Dan ingat...
+
+[center][i][b]Jangan sampai kamu terlalu sibuk bertani sampai lupa memperhatikan waktu![/b][/i][/center]
+
+[right]Salam hangat,
+[b]Pak RT[/b][/right]
+"
+fit_content = true
+scroll_active = false
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/Paper" unique_id=248678864]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_bottom = 66.0
+grow_horizontal = 0
+icon = ExtResource("15_a5ew6")
+flat = true
