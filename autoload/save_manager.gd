@@ -136,7 +136,7 @@ func collect_plants_data() -> Array[Dictionary]:
 # SAVE GAME
 # ==================================================
 
-func save_next_day(next_day: int) -> bool:
+func save_next_day(next_day: int, final_day_completed: bool = false) -> bool:
 	var player := get_tree().get_first_node_in_group("player")
 
 	if player == null:
@@ -152,12 +152,12 @@ func save_next_day(next_day: int) -> bool:
 	var data := {
 		"save_version": SAVE_VERSION,
 		"current_day": next_day,
+		"final_day_completed": final_day_completed,
 		"player": player.get_save_data(),
 		"plants": plants_data
 	}
 
 	return write_save(data)
-
 
 # ==================================================
 # CREATE NEW GAME SAVE
@@ -240,6 +240,9 @@ func apply_pending_save() -> bool:
 		return false
 
 	var saved_day := int(pending_save.get("current_day", 1))
+	var final_completed := bool(
+		pending_save.get("final_day_completed", false)
+	)
 
 	day_manager.start_day(saved_day)
 
