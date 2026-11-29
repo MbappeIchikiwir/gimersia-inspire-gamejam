@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b6pkl5uti2shb"]
 
 [ext_resource type="PackedScene" uid="uid://bhw5sy7xnrhk" path="res://scenes/map.tscn" id="1_lqthg"]
+[ext_resource type="PackedScene" uid="uid://dvd0ssgcxx7rp" path="res://scenes/ui/pause_menu.tscn" id="1_mp73e"]
 [ext_resource type="PackedScene" uid="uid://dr831lsjk88ta" path="res://scenes/player/player.tscn" id="2_yntwj"]
 [ext_resource type="PackedScene" uid="uid://comrpogmhsj6h" path="res://scenes/timeState/Time.tscn" id="3_8sg25"]
 [ext_resource type="Script" uid="uid://ccoya4i5axl24" path="res://scripts/ambience_controller.gd" id="4_y5kws"]
@@ -34,6 +35,10 @@ sky = SubResource("Sky_k0juu")
 glow_enabled = true
 
 [node name="World" type="Node3D" unique_id=1304762140]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=829994857]
+
+[node name="PauseMenu" parent="CanvasLayer2" unique_id=1208434555 instance=ExtResource("1_mp73e")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=342543387]
 environment = SubResource("Environment_71j4m")

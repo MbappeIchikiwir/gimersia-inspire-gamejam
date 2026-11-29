@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dvd0ssgcxx7rp"]
+
+[ext_resource type="Script" uid="uid://wp5vfc4bd78j" path="res://scripts/ui/pause_menu.gd" id="1_4inpj"]
+[ext_resource type="Texture2D" uid="uid://k2jqro74ghap" path="res://assets/ui/pause_menu/background_pause.png" id="1_f6eus"]
+[ext_resource type="Texture2D" uid="uid://crl4h6sdh2u77" path="res://assets/ui/pause_menu/continue_pause.png" id="2_8uki6"]
+[ext_resource type="Texture2D" uid="uid://emv58scbicww" path="res://assets/ui/pause_menu/main_menu.png" id="3_0bnpd"]
+[ext_resource type="Texture2D" uid="uid://dte3i25hli4na" path="res://assets/ui/pause_menu/continue_pause_2.png" id="4_8fwbo"]
+[ext_resource type="Texture2D" uid="uid://bod7rb5kvnuok" path="res://assets/ui/pause_menu/main_menu_2.png" id="6_2rlsb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6dlj"]
+atlas = ExtResource("1_f6eus")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coo1x"]
+atlas = ExtResource("2_8uki6")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oahka"]
+atlas = ExtResource("4_8fwbo")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jkta"]
+atlas = ExtResource("3_0bnpd")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ki444"]
+atlas = ExtResource("6_2rlsb")
+
+[node name="PauseMenu" type="Control" unique_id=1208434555]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4inpj")
+metadata/_edit_use_anchors_ = true
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1336057951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="BackgroundPause" type="TextureRect" parent="." unique_id=1205691589]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -394.5
+offset_top = -440.0
+offset_right = 394.5
+offset_bottom = 440.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_p6dlj")
+
+[node name="ContinuePause" type="TextureButton" parent="." unique_id=1459290337]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.5
+offset_top = -36.5
+offset_right = 197.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_coo1x")
+texture_pressed = SubResource("AtlasTexture_oahka")
+
+[node name="MainMenu" type="TextureButton" parent="." unique_id=1963872645]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.5
+offset_top = 139.5
+offset_right = 197.5
+offset_bottom = 196.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_2jkta")
+texture_pressed = SubResource("AtlasTexture_ki444")
+
+[connection signal="pressed" from="ContinuePause" to="." method="_on_continue_pause_pressed"]
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]
