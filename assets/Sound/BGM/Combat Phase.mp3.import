@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b62yyhk2qm8xx"
+path="res://.godot/imported/Combat Phase.mp3-f6e063d5f4f7ef837179b9edcb1f420a.mp3str"
+
+[deps]
+
+source_file="res://assets/Sound/BGM/Combat Phase.mp3"
+dest_files=["res://.godot/imported/Combat Phase.mp3-f6e063d5f4f7ef837179b9edcb1f420a.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

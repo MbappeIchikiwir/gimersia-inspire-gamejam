@@ -10,6 +10,8 @@ size = Vector3(6, 3.0164795, 6)
 size = Vector3(3.46, 3.5015528, 3.445)
 
 [node name="Area3D" type="Area3D" unique_id=300202430]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_jsis6")
 prompt_text = "Rest"
 

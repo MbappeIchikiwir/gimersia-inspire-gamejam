@@ -22,7 +22,22 @@ signal died(enemy: Enemy)
 @export var attack_hit_delay: float = 0.3    # jeda dari mulai animasi sampai damage kena
 @export var attack_duration: float = 0.5     # total lama state menyerang
 
+@export_group("Visual")
+@export var hurt_animation: bool = true
+@export var hurt_max_time: float = 0.4
+
+@export_group("Knockback")
+@export var knockback_enabled: bool = true
+@export var knockback_force: float = 6.0          # kecepatan dorong awal
+@export var knockback_duration: float = 0.15      # lama terdorong (detik)
+@export_range(0.0, 1.0, 0.05) var knockback_resistance: float = 0.0   # 1.0 = kebal knockback
+
+var _knockback_vel: Vector3 = Vector3.ZERO
+var _knockback_time: float = 0.0
+var _player_ref: Player = null
+
 @onready var sprite: AnimatedSprite3D = $Visual/AnimatedSprite3D
+
 
 var target: Node3D
 
@@ -53,8 +68,6 @@ func _ready() -> void:
 	_movement = EnemyMovement.new(self)
 	_combat = EnemyCombat.new(self)
 
-	target = _find_player(get_tree().current_scene)
-
 	_targeting = EnemyTargeting.new(self)
 
 	_on_ready()
@@ -64,8 +77,6 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 
-	if target == null:
-		target = _find_player(get_tree().current_scene)
 	_targeting.update(delta)
 
 	if not is_on_floor():
@@ -73,7 +84,12 @@ func _physics_process(delta: float) -> void:
 
 	_combat.tick(delta)
 
-	if _combat.attacking:
+	if _knockback_time > 0.0:
+		_knockback_time -= delta
+		var k: float = clampf(_knockback_time / knockback_duration, 0.0, 1.0)   # melambat bertahap
+		velocity.x = _knockback_vel.x * k
+		velocity.z = _knockback_vel.z * k
+	elif _combat.attacking or _visual.is_hurting:
 		_movement.stop()
 	else:
 		_movement.update(delta)
@@ -84,10 +100,50 @@ func _physics_process(delta: float) -> void:
 
 # ---------- API publik ----------
 
-func take_damage(amount: float) -> void:
-	print("enemy get attcked")
+func take_damage(amount: float, from_position: Variant = null) -> void:
+	if is_dead:
+		return
 	_health.take_damage(amount)
 
+	if is_dead:
+		return
+
+	# Animasi hurt tidak memotong serangan yang sedang berjalan.
+	if not attacking and hurt_animation:
+		_visual.play_hurt(hurt_max_time)
+
+	# Knockback tetap berlaku walau sedang menyerang.
+	if from_position is Vector3:
+		apply_knockback(from_position)
+	else:
+		apply_knockback(_get_default_attacker_position())
+
+
+func apply_knockback(from_position: Vector3, force: float = -1.0) -> void:
+	if not knockback_enabled or is_dead:
+		return
+
+	var dir: Vector3 = global_position - from_position
+	dir.y = 0.0
+	if dir.length() < 0.01:
+		dir = Vector3.LEFT if _visual.facing_left else Vector3.RIGHT
+	dir = dir.normalized()
+
+	var f: float = (knockback_force if force < 0.0 else force) * (1.0 - knockback_resistance)
+	_knockback_vel = dir * f
+	_knockback_time = knockback_duration
+
+
+func _get_default_attacker_position() -> Vector3:
+	if target is Player:
+		return target.global_position
+	if not is_instance_valid(_player_ref):
+		_player_ref = get_tree().get_first_node_in_group("player") as Player
+		if _player_ref == null:
+			_player_ref = _find_player(get_tree().current_scene)
+	if _player_ref != null:
+		return _player_ref.global_position
+	return global_position - (Vector3.LEFT if _visual.facing_left else Vector3.RIGHT)
 
 func die() -> void:
 	_health.kill()
@@ -118,8 +174,27 @@ func _is_target_in_range() -> bool:
 
 # Isi serangan. Dipanggil saat hit_delay selesai.
 func _perform_attack() -> void:
-	if target and target.has_method("take_damage"):
+	print("damage ")
+	if not is_instance_valid(target):
+		return
+
+	var health: HealthComponent = null
+
+	if target is Player:
+		health = target.health_component
+		target.player_locomotion.apply_knockback(global_position, 5.0)
+
+	elif target is Lahan:
+		health = target.health_component
+
+	elif target.has_method("take_damage"):
 		target.take_damage(damage)
+		return
+
+	if health == null:
+		return
+
+	health.take_damage(damage)
 
 
 func _on_death() -> void:
@@ -135,6 +210,8 @@ func _on_facing_changed(_left: bool) -> void:
 
 func _on_depleted() -> void:
 	velocity = Vector3.ZERO
+	collision_layer = 0
+	collision_mask = 0
 	_on_death()
 	died.emit(self)
 	await _visual.play_death()

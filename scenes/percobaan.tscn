@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://b6pkl5uti2shb"]
 
 [ext_resource type="PackedScene" uid="uid://bhw5sy7xnrhk" path="res://scenes/map.tscn" id="1_lqthg"]
-[ext_resource type="PackedScene" uid="uid://dvd0ssgcxx7rp" path="res://scenes/ui/pause_menu.tscn" id="1_mp73e"]
+[ext_resource type="Script" uid="uid://rjgpwwysoauq" path="res://scripts/main_game.gd" id="1_mp73e"]
+[ext_resource type="PackedScene" uid="uid://dvd0ssgcxx7rp" path="res://scenes/ui/pause_menu.tscn" id="2_7eb2b"]
 [ext_resource type="PackedScene" uid="uid://dr831lsjk88ta" path="res://scenes/player/player.tscn" id="2_yntwj"]
 [ext_resource type="PackedScene" uid="uid://comrpogmhsj6h" path="res://scenes/timeState/Time.tscn" id="3_8sg25"]
 [ext_resource type="Script" uid="uid://ccoya4i5axl24" path="res://scripts/ambience_controller.gd" id="4_y5kws"]
 [ext_resource type="Script" uid="uid://bfj3mdi83auu4" path="res://scripts/day_cycle/day_config.gd" id="6_5iq37"]
-[ext_resource type="Resource" uid="uid://b0n1uj67r8s8u" path="res://scripts/day_cycle/day_1.tres" id="7_f5xy7"]
+[ext_resource type="PackedScene" uid="uid://bv83lt880w4ui" path="res://scenes/enemy/babi/boar.tscn" id="7_igxt2"]
 [ext_resource type="Script" uid="uid://bdnmocod025j6" path="res://scripts/day_cycle/day_cycle_manager.gd" id="7_whedg"]
-[ext_resource type="Resource" uid="uid://b8rtr0xjallh8" path="res://scripts/day_cycle/day_2.tres" id="8_uni85"]
 [ext_resource type="Script" uid="uid://c4s2g14fudycw" path="res://scripts/spawnSystem/enemySpawn.gd" id="9_0wgkg"]
 [ext_resource type="PackedScene" uid="uid://brc5inq83axq1" path="res://scenes/poss.tscn" id="9_whedg"]
 [ext_resource type="PackedScene" uid="uid://ldq2h2pvq1tv" path="res://scenes/enemy/ulat/Ulat.tscn" id="10_f8xhy"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://0ml8j3q4d2dc" path="res://scenes/paper.gd" id="13_ymbbf"]
 [ext_resource type="Texture2D" uid="uid://b5m4aeerer7uy" path="res://assets/textures/chrome_r69kGGGZvb.png" id="15_a5ew6"]
 [ext_resource type="Texture2D" uid="uid://dtd46wm5t75yv" path="res://assets/textures/background.jpeg" id="15_mp73e"]
+[ext_resource type="PackedScene" uid="uid://dd0oyjl3kwsw1" path="res://scenes/kucing/Kucing.tscn" id="20_rrpgg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4wyf3"]
 sky_top_color = Color(0.31124508, 0.6307091, 0.7595706, 1)
@@ -24,21 +25,28 @@ sky_horizon_color = Color(0.7269888, 1.0443118, 1.1999997, 1)
 ground_bottom_color = Color(0.59273016, 0.8108155, 0.88785833, 1)
 ground_horizon_color = Color(0.65863776, 1.0240322, 1.1999996, 1)
 
-[sub_resource type="Sky" id="Sky_k0juu"]
+[sub_resource type="Sky" id="Sky_mp73e"]
 sky_material = SubResource("ProceduralSkyMaterial_4wyf3")
 
 [sub_resource type="Environment" id="Environment_71j4m"]
 background_mode = 2
 background_color = Color(0.41762805, 0.5493688, 0.9999928, 1)
 background_energy_multiplier = 0.5
-sky = SubResource("Sky_k0juu")
+sky = SubResource("Sky_mp73e")
 glow_enabled = true
 
+[sub_resource type="Resource" id="Resource_igxt2"]
+script = ExtResource("6_5iq37")
+day_number = 1
+combat_min_duration = 10.0
+metadata/_custom_type_script = "uid://bfj3mdi83auu4"
+
 [node name="World" type="Node3D" unique_id=1304762140]
+script = ExtResource("1_mp73e")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=829994857]
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=310744947]
 
-[node name="PauseMenu" parent="CanvasLayer2" unique_id=1208434555 instance=ExtResource("1_mp73e")]
+[node name="PauseMenu" parent="CanvasLayer2" unique_id=1208434555 instance=ExtResource("2_7eb2b")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=342543387]
 environment = SubResource("Environment_71j4m")
@@ -54,18 +62,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08649731, -0.025561213, -0.
 [node name="Player" parent="." unique_id=393122508 instance=ExtResource("2_yntwj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79452467, 0, 4.220794)
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1808341274]
-transform = Transform3D(1, 0, 0, 0, 0.7901846, 0.61286885, 0, -0.61286885, 0.7901846, 0, 3.8383412, 4.2724223)
-
-[node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689 node_paths=PackedStringArray("spawn_points", "container")]
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=864967689 node_paths=PackedStringArray("spawn_points", "container", "boss_spawn_point")]
 script = ExtResource("9_0wgkg")
 enemy_scenes = Array[PackedScene]([ExtResource("10_f8xhy"), ExtResource("11_5iq37")])
-spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin4")]
+spawn_points = [NodePath("../SpawnPoints/Poin1"), NodePath("../SpawnPoints/Poin6"), NodePath("../SpawnPoints/Poin7"), NodePath("../SpawnPoints/Poin8"), NodePath("../SpawnPoints/Poin5"), NodePath("../SpawnPoints/Poin2"), NodePath("../SpawnPoints/Poin3"), NodePath("../SpawnPoints/Poin4")]
+spawn_radius = 3.0
 container = NodePath("../Enemies")
+boss_scene = ExtResource("7_igxt2")
+boss_spawn_point = NodePath("../BossSpawnPoint")
 metadata/_custom_type_script = "uid://c4s2g14fudycw"
 
 [node name="Time" parent="." unique_id=838476929 instance=ExtResource("3_8sg25")]
-prep_duration = 10.0
 combat_duration = 10.0
 
 [node name="AmbienceController" type="Node" parent="." unique_id=385226719 node_paths=PackedStringArray("phase_timer", "sun", "world_env")]
@@ -84,7 +91,7 @@ transition_duration = 3.0
 
 [node name="DayCycleManager" type="Node" parent="." unique_id=1091593011 node_paths=PackedStringArray("phase_timer", "enemy_spawner")]
 script = ExtResource("7_whedg")
-day_configs = Array[ExtResource("6_5iq37")]([ExtResource("7_f5xy7"), ExtResource("8_uni85")])
+day_configs = Array[ExtResource("6_5iq37")]([SubResource("Resource_igxt2")])
 phase_timer = NodePath("../Time")
 enemy_spawner = NodePath("../EnemySpawner")
 
@@ -101,13 +108,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.002428, 0, 20.697666)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.350462, 0, 0.37900925)
 
 [node name="Poin7" type="Marker3D" parent="SpawnPoints" unique_id=110882154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8149986, 1.9073486e-06, 35.31355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5280344, 1.9073486e-06, 29.015871)
 
 [node name="Poin8" type="Marker3D" parent="SpawnPoints" unique_id=1866753126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9784241, 1.9073486e-06, -20.45782)
 
 [node name="Poin5" type="Marker3D" parent="SpawnPoints" unique_id=835421682]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.015362, 0, 0.48583412)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.076311, 0, -1.3237209)
 
 [node name="Poin2" type="Marker3D" parent="SpawnPoints" unique_id=315414868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.038841, 0, -18.391977)
@@ -116,7 +123,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.038841, 0, -18.391977)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.061127, -1.9073486e-06, -17.53314)
 
 [node name="Poin4" type="Marker3D" parent="SpawnPoints" unique_id=2044818085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.067047, 0, 22.34701)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.009777, 3.8146973e-06, 21.847286)
+
+[node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=173154967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.335952, 0, 25.445408)
 
 [node name="Enemies" type="Node" parent="." unique_id=637664481]
 
@@ -214,3 +224,5 @@ offset_bottom = 66.0
 grow_horizontal = 0
 icon = ExtResource("15_a5ew6")
 flat = true
+
+[node name="Kucing" parent="." unique_id=619417268 instance=ExtResource("20_rrpgg")]

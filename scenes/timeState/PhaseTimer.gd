@@ -13,7 +13,7 @@ enum Phase {
 
 var current_phase: Phase = Phase.PREP
 
-@export var prep_duration: float = 60.0
+@export var prep_duration: float = 10.0
 @export var combat_duration: float = 90.0
 @export var auto_start: bool = false
 

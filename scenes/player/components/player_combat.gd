@@ -37,6 +37,10 @@ func update_hitbox_position() -> void:
 	melee_hitbox.position.x = -0.695 if anim_handler.body.flip_h else 0.695
 
 func play_attack_animation(animation_name: StringName) -> void:
+	player.sfx_handler.play_sfx(
+		preload("res://assets/Sound/Player/Attack.wav"),
+		-4.0
+	)
 	anim_handler.body_anim_play("attack", true)
 
 func _on_attack_frame_changed(frame: int) -> void:
@@ -69,5 +73,14 @@ func _on_action_finished() -> void:
 	deactivate_hitbox()
 	finish_attack()
 
-func _on_enemy_detect(enemy: Enemy):
-	enemy.take_damage(melee_attack.damage)
+func _on_enemy_detect(body: Node3D) -> void:
+	if not body.is_in_group("enemy"):
+		return
+
+	if not body.has_method("take_damage"):
+		return
+
+	body.call(
+		"take_damage",
+		melee_attack.damage * player._damage
+	)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://pos28y4lpymn"]
+
+[ext_resource type="Script" uid="uid://d13gweb1qy83u" path="res://scripts/attack_data.gd" id="1_rs8fw"]
+
+[resource]
+script = ExtResource("1_rs8fw")
+attack_name = &"charge_attack"
+animation_name = &"run_attack"
+attack_range = 12.0
+active_start_frame = 0
+active_end_frame = 0
+recovery_frame = 0
+damage = 25.0
+cooldown = 4.0
+knockback = 15.0
+hitbox_name = &"ChargeHitbox"
+metadata/_custom_type_script = "uid://d13gweb1qy83u"

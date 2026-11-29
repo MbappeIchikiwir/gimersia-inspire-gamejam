@@ -1,13 +1,12 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dy0t18xqa4xe1"]
 
 [ext_resource type="Shader" uid="uid://btlet0l4m3cr2" path="res://assets/shader/wind_plant.gdshader" id="1_e6ept"]
-[ext_resource type="Texture2D" uid="uid://61oiob8un00a" path="res://assets/textures/Jagung.png" id="1_ov7mh"]
+[ext_resource type="Texture2D" uid="uid://ciktkdx4rit23" path="res://assets/textures/jagung/Jagung Anak-anak_.png" id="2_e6ept"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_e6ept")
-shader_parameter/cull_mode = 2
-shader_parameter/albedo_texture = ExtResource("1_ov7mh")
+shader_parameter/albedo_texture = ExtResource("2_e6ept")
 shader_parameter/wind_strength = 0.08
 shader_parameter/wind_speed = 0.75
 shader_parameter/plant_height = 2.0
