@@ -12,6 +12,7 @@ enum Phase {
 }
 
 var current_phase: Phase = Phase.PREP
+var enemy_count: int = 0
 
 @export var prep_duration: float = 10.0
 @export var combat_duration: float = 90.0
@@ -44,9 +45,7 @@ func start_phase(phase: Phase, duration: float = -1.0) -> void:
 
 	timer.start(phase_duration)
 
-	var phase_name := _get_phase_name(phase)
-	phase_changed.emit(phase_name)
-
+	phase_changed.emit(_get_phase_name(phase))
 	_update_label(phase_duration)
 
 
@@ -56,6 +55,11 @@ func set_phase(phase: Phase) -> void:
 
 	phase_changed.emit(_get_phase_name(phase))
 	_update_label(0.0)
+
+
+func set_enemy_count(count: int) -> void:
+	enemy_count = count
+	_update_label(timer.time_left)
 
 
 func stop_timer() -> void:
@@ -80,4 +84,12 @@ func _on_timer_timeout() -> void:
 
 
 func _update_label(time_left: float) -> void:
-	timer_label.text = str(ceili(time_left))
+	match current_phase:
+		Phase.PREP:
+			timer_label.text = "Waktu Sebelum Malam: %d" % ceili(time_left)
+
+		Phase.COMBAT:
+			timer_label.text = "Musuh Tersisa: %d" % enemy_count
+
+		Phase.RESTING:
+			timer_label.text = "Musuh Habis Kamu Bisa Istirahat"

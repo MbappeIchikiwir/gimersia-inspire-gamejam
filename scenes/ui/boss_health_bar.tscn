@@ -2,16 +2,29 @@
 
 [ext_resource type="Texture2D" uid="uid://dy46o1lxca8tg" path="res://assets/textures/grass ground texture.jpg" id="1_70265"]
 [ext_resource type="Script" uid="uid://b3kqnnmienbrm" path="res://scenes/enemy/babi/components/boss_health_bar.gd" id="1_p4u1e"]
+[ext_resource type="FontFile" uid="uid://bv4u6svhcaceq" path="res://assets/fonts/Irish_Grover/IrishGrover-Regular.ttf" id="2_7nbs0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_p4u1e"]
+font = ExtResource("2_7nbs0")
+font_size = 24
 
 [node name="BossHealthBar" type="CanvasLayer" unique_id=874725442]
 script = ExtResource("1_p4u1e")
 
 [node name="Label" type="Label" parent="." unique_id=1461756908]
-offset_left = 401.0
-offset_top = 549.0
-offset_right = 754.0
-offset_bottom = 572.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -178.0
+offset_top = -98.0
+offset_right = 175.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "BABI HUTAN"
+label_settings = SubResource("LabelSettings_p4u1e")
 horizontal_alignment = 1
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=2085798564]

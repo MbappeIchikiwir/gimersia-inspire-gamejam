@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DayConfig" format=3 uid="uid://cflt77kp3h4i3"]
+
+[ext_resource type="Script" uid="uid://bfj3mdi83auu4" path="res://scripts/day_cycle/day_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+day_number = 4
+max_alive_enemies = 4
+worm_spawn_weight = 0.6
+rat_spawn_weight = 0.4
+plant_growth_stage = 2

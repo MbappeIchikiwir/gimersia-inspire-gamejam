@@ -25,6 +25,7 @@ func hurt() -> void:
 			preload("res://assets/Sound/Player/hurt.ogg"),
 			-3.0
 		)
+	player.health_bar.update_health(player.health, player.health_component.max_health)
 	body_anim_play("hurt", true)
 
 func _on_player_died() -> void:

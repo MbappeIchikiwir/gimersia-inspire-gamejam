@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dgqlnhyb2m76"]
+
+[ext_resource type="Script" uid="uid://b6dreq42vao3a" path="res://scripts/ui/tutorial_menu.gd" id="1_14mg6"]
+[ext_resource type="Texture2D" uid="uid://bqxpika4k72lw" path="res://assets/ui/control_sheet/control_sheet.png" id="2_leahe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6dlj"]
+atlas = ExtResource("2_leahe")
+
+[node name="TutorialMenu" type="Control" unique_id=523359862]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_14mg6")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2139580979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1536606669]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -440.0
+offset_right = 860.0
+offset_bottom = 440.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_p6dlj")

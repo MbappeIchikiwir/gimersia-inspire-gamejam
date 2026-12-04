@@ -142,6 +142,7 @@ func _on_lahan_died() -> void:
 			plant_mesh.set_surface_override_material(surface, new_material)
 
 	remove_from_group("targetable_plants")
+	GameFlowUI.on_plant_died()
 	
 func create_heal_timer() -> void:
 	heal_timer = Timer.new()

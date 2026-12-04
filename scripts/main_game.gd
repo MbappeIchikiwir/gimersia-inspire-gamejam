@@ -1,6 +1,5 @@
 extends Node3D
 
-
 func _ready() -> void:
 	if SaveManager.has_pending_save():
 		SaveManager.apply_pending_save()
